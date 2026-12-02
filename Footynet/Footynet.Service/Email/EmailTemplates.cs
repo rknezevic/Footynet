@@ -1,6 +1,7 @@
 using System.Net;
 using Footynet.Localization;
 using Footynet.Model;
+using Footynet.Models;
 
 namespace Footynet.Service.Email;
 
@@ -79,6 +80,30 @@ public static class EmailTemplates
             $"{greeting}\n\n{intro}\n\n{link}\n\n{footer}");
     }
 
+    // To each administrator when a user reports someone
+    public static EmailMessage ReportCreated(string to, string? language, string reporterName, string reportedName,
+        ReportReason reason, string? details, string link)
+    {
+        string T(string key, params object[] args) => SharedResource.Get(key, language, args);
+
+        var greeting = T(AppMessages.Email.Greeting, "admin");
+        var intro = T(AppMessages.Email.ReportIntro);
+        var footer = T(AppMessages.Email.AdminNewClubFooter);
+        var lines = new List<(string? Title, string Text)>
+        {
+            (T(AppMessages.Email.ReportReported), reportedName),
+            (T(AppMessages.Email.ReportReason), T(AppMessages.Report.Reason(reason))),
+            (T(AppMessages.Email.ReportReporter), reporterName),
+        };
+        if (!string.IsNullOrWhiteSpace(details))
+            lines.Add((T(AppMessages.Email.ReportDetails), details));
+
+        var text = string.Join("\n", lines.Select(l => $"{l.Title}: {l.Text}"));
+        return new EmailMessage(to, T(AppMessages.Email.ReportSubject, reportedName),
+            Layout(greeting, intro, T(AppMessages.Email.ReportButton), link, footer, lines),
+            $"{greeting}\n\n{intro}\n\n{text}\n\n{link}\n\n{footer}");
+    }
+
     // To the club once an administrator has approved (link to sign in) or rejected it (no link)
     public static EmailMessage ClubDecision(string to, string? language, string clubName, bool approved, string signInLink)
     {
@@ -119,7 +144,7 @@ public static class EmailTemplates
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;padding:32px 16px;">
                 <tr><td align="center">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;">
-                    <tr><td style="background:#059669;padding:22px 28px;color:#ffffff;font-size:20px;font-weight:700;">⚽ FootyNet</td></tr>
+                    <tr><td style="background:#059669;padding:22px 28px;color:#ffffff;font-size:20px;font-weight:700;">⚽ Pojačanje</td></tr>
                     <tr><td style="padding:28px;">
                       <p style="margin:0 0 12px;color:#0f172a;font-size:16px;font-weight:600;">{E(greeting)}</p>
                       <p style="margin:0 0 20px;color:#334155;font-size:15px;line-height:1.5;">{E(intro)}</p>

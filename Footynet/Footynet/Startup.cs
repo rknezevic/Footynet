@@ -55,6 +55,8 @@ builder.Services.AddScoped<IClubRepository, ClubRepository>();
 builder.Services.AddScoped<IJobApplicationRepository, JobApplicationRepository>();
 builder.Services.AddScoped<IMessageRepository, MessageRepository>();
 builder.Services.AddScoped<IAdminRepository, AdminRepository>();
+builder.Services.AddScoped<IReportRepository, ReportRepository>();
+builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
 // Services
 builder.Services.AddScoped<IJwtService, JwtService>();
@@ -63,6 +65,7 @@ builder.Services.AddScoped<IPlayerService, PlayerService>();
 builder.Services.AddScoped<IJobAdService, JobAdService>();
 builder.Services.AddScoped<IClubService, ClubService>();
 builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 // JWT Authentication
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -76,7 +79,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)),
+            // The default 5 minutes of tolerance would stretch a 15-minute token to 20
+            ClockSkew = TimeSpan.FromSeconds(30)
         };
         // Browsers can't set an Authorization header on WebSocket connections, so the SignalR
         // client sends the JWT as ?access_token=... — accept it, but only for the hub path
@@ -185,9 +190,13 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
-        policy.WithOrigins(allowedOrigins is { Length: > 0 } ? allowedOrigins : ["http://localhost:3000"])
-              .AllowAnyHeader()
+        var configured = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+        string[] allowedOrigins = configured is { Length: > 0 } ? configured : ["http://localhost:3000"];
+        if (builder.Environment.IsDevelopment())
+            policy.SetIsOriginAllowed(origin => allowedOrigins.Contains(origin) || DevCors.IsLocalNetworkOrigin(origin));
+        else
+            policy.WithOrigins(allowedOrigins);
+        policy.AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
     });

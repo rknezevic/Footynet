@@ -27,6 +27,7 @@ public static class AppMessages
         public const string EmailNotConfirmed = "Auth.EmailNotConfirmed";
         public const string InvalidConfirmationLink = "Auth.InvalidConfirmationLink";
         public const string InvalidResetLink = "Auth.InvalidResetLink";
+        public const string SessionExpired = "Auth.SessionExpired";
     }
 
     public static class Club
@@ -79,6 +80,15 @@ public static class AppMessages
         public const string InvalidType = "Photo.InvalidType";
     }
 
+    public static class Report
+    {
+        public const string NotFound = "Report.NotFound";
+        public const string Self = "Report.Self";
+        public const string AlreadyReported = "Report.AlreadyReported";
+        // Reason labels for emails: "Report.Reason." + the ReportReason name
+        public static string Reason(Footynet.Models.ReportReason reason) => $"Report.Reason.{reason}";
+    }
+
     public static class Validation
     {
         public const string EmailRequired = "Validation.EmailRequired";
@@ -89,6 +99,10 @@ public static class AppMessages
         public const string PasswordNeedsDigit = "Validation.PasswordNeedsDigit";
         public const string PasswordsDoNotMatch = "Validation.PasswordsDoNotMatch";
         public const string TermsNotAccepted = "Validation.TermsNotAccepted";
+        public const string ReportUserRequired = "Validation.ReportUserRequired";
+        public const string ReportReasonInvalid = "Validation.ReportReasonInvalid";
+        public const string ReportDetailsRequired = "Validation.ReportDetailsRequired";
+        public const string ReportDetailsTooLong = "Validation.ReportDetailsTooLong";
         public const string InvalidRole = "Validation.InvalidRole";
         public const string FirstNameRequired = "Validation.FirstNameRequired";
         public const string FirstNameTooLong = "Validation.FirstNameTooLong";
@@ -154,5 +168,13 @@ public static class AppMessages
         public const string ClubRejectedSubject = "Email.ClubRejected.Subject";
         public const string ClubRejectedIntro = "Email.ClubRejected.Intro";
         public const string ClubDecisionFooter = "Email.ClubDecision.Footer";
+        // {0} = reported user's name
+        public const string ReportSubject = "Email.Report.Subject";
+        public const string ReportIntro = "Email.Report.Intro";
+        public const string ReportReported = "Email.Report.Reported";
+        public const string ReportReason = "Email.Report.Reason";
+        public const string ReportReporter = "Email.Report.Reporter";
+        public const string ReportDetails = "Email.Report.Details";
+        public const string ReportButton = "Email.Report.Button";
     }
 }

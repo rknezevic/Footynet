@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { defaultLocale, isLocale, LOCALE_COOKIE } from '@/i18n/config';
+import { clearSession, getFreshAccessToken, refreshSession } from '@/lib/session';
 
 // Reads the language chosen in the LanguageSwitcher so the API can answer in the same language
 function getClientLocale() {
@@ -18,9 +19,11 @@ export const api = axios.create({
   },
 });
 
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(async (config) => {
   config.headers['Accept-Language'] = getClientLocale();
-  const token = localStorage.getItem('token');
+  // Sign-in endpoints don't need a token; everything else gets one that is still valid
+  const isAuthEndpoint = config.url?.startsWith('/Auth/');
+  const token = isAuthEndpoint ? localStorage.getItem('token') : await getFreshAccessToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -29,15 +32,21 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    const isAuthEndpoint = error.config?.url?.startsWith('/Auth/');
-    if (error.response?.status === 401 && !isAuthEndpoint) {
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('token');
-        localStorage.removeItem('role');
-        localStorage.removeItem('userId');
-        window.location.href = '/login';
+  async (error) => {
+    const config = error.config;
+    const isAuthEndpoint = config?.url?.startsWith('/Auth/');
+    if (error.response?.status === 401 && !isAuthEndpoint && typeof window !== 'undefined') {
+      // The access token was refused: renew it once and repeat the request; if that fails, sign out
+      if (!config._retried) {
+        config._retried = true;
+        const token = await refreshSession();
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+          return api(config);
+        }
       }
+      clearSession();
+      window.location.href = '/login';
     }
     
     let errorMessage = getClientLocale() === 'en' ? 'An error occurred' : 'Došlo je do greške';

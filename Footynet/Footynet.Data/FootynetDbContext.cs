@@ -19,6 +19,8 @@ public class FootynetDbContext : DbContext
     public DbSet<PlayerCareerEntry> PlayerCareerEntries { get; set; }
     public DbSet<UserPhoto> UserPhotos { get; set; }
     public DbSet<PlayerPosition> PlayerPositions { get; set; }
+    public DbSet<Report> Reports { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -92,6 +94,23 @@ public class FootynetDbContext : DbContext
             e.HasKey(p => p.UserId);
             e.Property(p => p.ContentType).HasMaxLength(32);
             e.HasOne<User>().WithOne().HasForeignKey<UserPhoto>(p => p.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Report>(e =>
+        {
+            e.Property(r => r.Details).HasMaxLength(1000);
+            // Reports stay when a user is deactivated; users are never deleted while reports point at them
+            e.HasOne(r => r.Reporter).WithMany().HasForeignKey(r => r.ReporterId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(r => r.ReportedUser).WithMany().HasForeignKey(r => r.ReportedUserId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(r => new { r.Status, r.CreatedAt });
+        });
+
+        modelBuilder.Entity<RefreshToken>(e =>
+        {
+            e.Property(t => t.TokenHash).HasMaxLength(64);
+            e.Property(t => t.ReplacedByHash).HasMaxLength(64);
+            e.HasIndex(t => t.TokenHash).IsUnique();
+            e.HasOne(t => t.User).WithMany().HasForeignKey(t => t.UserId).OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<County>().HasData(LookupSeed.Counties);

@@ -29,7 +29,7 @@ export default function AuthLayout({ children, wide = false }: { children: React
           </ul>
         </div>
         <p className="relative flex gap-4 text-xs text-pitch-100/70">
-          <span>© {new Date().getFullYear()} FootyNet</span>
+          <span>© {new Date().getFullYear()} Pojačanje</span>
           <Link href="/privacy" className="hover:text-white hover:underline">{t('privacy')}</Link>
           <Link href="/terms" className="hover:text-white hover:underline">{t('terms')}</Link>
         </p>

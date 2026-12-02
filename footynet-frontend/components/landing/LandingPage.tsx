@@ -139,16 +139,17 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
   const tc = useTranslations('landing.common');
   return (
     <div className="sticky top-0 z-40 border-b border-ink-200/80 bg-white/95 backdrop-blur">
-      {/* Three columns so the section links sit in the true centre of the page */}
-      <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 lg:px-10">
-        <a href="#top" aria-label={tn('home')} className="justify-self-start rounded focus:outline-none focus-visible:ring-[3px] focus-visible:ring-pitch-600"><Logo /></a>
+      {/* Phones: logo left, buttons right. From md up, three columns so the section links sit in the true
+          centre of the page (on a phone the hidden middle column would still take its gaps and squeeze the logo) */}
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 lg:px-10">
+        <a href="#top" aria-label={tn('home')} className="shrink-0 justify-self-start rounded focus:outline-none focus-visible:ring-[3px] focus-visible:ring-pitch-600"><Logo /></a>
         <nav className="hidden items-center gap-8 md:flex" aria-label={tn('home')}>
           <a href="#players" className={navLink}>{tn('forPlayers')}</a>
           <a href="#clubs" className={navLink}>{tn('forClubs')}</a>
           <a href="#features" className={navLink}>{tn('features')}</a>
           <a href="#faq" className={navLink}>{tn('faq')}</a>
         </nav>
-        <div className="flex items-center justify-self-end gap-3">
+        <div className="flex shrink-0 items-center justify-self-end gap-2 sm:gap-3">
           <div className="hidden lg:block"><LanguageSwitcher /></div>
           <Link href="/login" className={`${navLink} hidden px-2 sm:inline-flex`}>{tc('signIn')}</Link>
           {/* Hidden on the narrowest phones: the hero right below has a full-width register button */}
@@ -357,7 +358,7 @@ function ProductPreview() {
               </Link>
             </div>
             <div className="flex flex-1 flex-col justify-center gap-6 py-6 md:flex-row md:items-center">
-              <div className="font-display text-[64px] font-bold leading-none tracking-[-0.03em] md:flex-1 md:text-[clamp(64px,6.4vw,104px)]" aria-hidden="true">FootyNet</div>
+              <div className="font-display text-[64px] font-bold leading-none tracking-[-0.03em] md:flex-1 md:text-[clamp(64px,6.4vw,104px)]" aria-hidden="true">Pojačanje</div>
               <Illustration description={tPrev('profileDescription')} className="w-full md:w-[52%]">
                 <PreviewProfileCard />
               </Illustration>
@@ -728,7 +729,7 @@ function Footer() {
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="font-display text-[28px] font-bold tracking-tight">Footy<span className="text-pitch-300">Net</span></div>
+            <div className="font-display text-[28px] font-bold tracking-tight">Poja<span className="text-pitch-300">čanje</span></div>
             <p className="mt-4 max-w-sm text-lg text-white/70 md:text-xl">{tFooter('description')}</p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5 lg:col-start-8">
@@ -759,8 +760,9 @@ function Footer() {
 
         {/* Monumental wordmark with the brand monogram in place of the reference badge */}
         <div className="mt-20 flex items-center gap-[2%] overflow-hidden lg:mt-32" aria-hidden="true">
-          <span className="whitespace-nowrap font-display text-[clamp(48px,13.5vw,200px)] font-bold leading-[0.85] tracking-tight text-white/[0.12]">FOOTYNET</span>
-          <span className="flex aspect-square h-[clamp(44px,11vw,180px)] shrink-0 items-center justify-center rounded-full bg-pitch-700 font-display text-[clamp(26px,6.5vw,110px)] font-bold leading-none">F</span>
+          <span className="whitespace-nowrap font-display text-[clamp(48px,13.5vw,200px)] font-bold leading-[0.85] tracking-tight text-white/[0.12]">POJAČANJE</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative brand mark next to the wordmark */}
+          <img src="/brand/logo-512.png" alt="" className="aspect-square h-[clamp(44px,11vw,180px)] shrink-0 rounded-[22%]" />
         </div>
 
         <div className="mt-8 flex flex-col gap-1 border-t border-white/15 pt-4 text-[13px] uppercase tracking-[0.12em] text-white/60 md:flex-row md:items-center md:justify-between">

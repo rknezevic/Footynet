@@ -22,7 +22,7 @@ public class EmailTemplateTests
             [new UnreadFrom("NK Primjer", 2, "See you Tuesday"), new UnreadFrom("HNK Test", 1, "Are you available?")],
             "https://footynet.test/messages");
 
-        Assert.Equal("Unread messages on FootyNet (3)", email.Subject);
+        Assert.Equal("Unread messages on Pojačanje (3)", email.Subject);
         Assert.Contains("NK Primjer (2)", email.TextBody);
         Assert.Contains("HNK Test (1)", email.TextBody);
         Assert.Contains("Are you available?", email.HtmlBody);

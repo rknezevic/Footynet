@@ -1,4 +1,5 @@
 import { api } from './api';
+import { clearSession, storeSession } from './session';
 import { LoginDto, RegisterDto, AuthResponseDto, ResetPasswordDto } from '@/types';
 
 export const authService = {
@@ -32,19 +33,14 @@ export const authService = {
   },
 
   logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('role');
-    localStorage.removeItem('userId');
-    localStorage.removeItem('isApproved');
+    // Revoke the refresh token on the server too, so it can't be used again (fire and forget)
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (refreshToken) api.post('/Auth/logout', { refreshToken }).catch(() => {});
+    clearSession();
   },
 
   saveAuth(auth: AuthResponseDto) {
-    localStorage.setItem('token', auth.token);
-    localStorage.setItem('role', auth.role.toString());
-    localStorage.setItem('userId', auth.userId);
-    if (auth.isApproved !== undefined && auth.isApproved !== null) {
-      localStorage.setItem('isApproved', auth.isApproved.toString());
-    }
+    storeSession(auth);
   },
 
   getAuth() {

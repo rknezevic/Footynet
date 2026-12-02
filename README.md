@@ -1,4 +1,4 @@
-# Footynet
+# Pojačanje
 
 [![CI/CD](https://github.com/rknezevic/Footynet/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/rknezevic/Footynet/actions/workflows/ci-cd.yml)
 ![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
@@ -6,7 +6,9 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-**Footynet connects football players and clubs in Croatia's lower leagues (4th tier and below).** Clubs post ads for the positions they need to fill. Players apply with their profile and a cover letter. Once a club accepts an application, the two sides can talk in a real-time chat.
+*(The repository and the code projects keep the original working name, Footynet.)*
+
+**Pojačanje connects football players and clubs in Croatia's lower leagues (4th tier and below).** Clubs post ads for the positions they need to fill. Players apply with their profile and a cover letter. Once a club accepts an application, the two sides can talk in a real-time chat.
 
 I built it as my graduation thesis and kept developing it into a deployed full-stack app: an ASP.NET Core Web API, a Next.js frontend, PostgreSQL, Docker and a GitHub Actions CI/CD pipeline.
 

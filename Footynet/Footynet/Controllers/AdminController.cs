@@ -13,10 +13,12 @@ namespace Footynet.Controllers;
 public class AdminController : ControllerBase
 {
     private readonly IAdminService _adminService;
+    private readonly IReportService _reportService;
 
-    public AdminController(IAdminService adminService)
+    public AdminController(IAdminService adminService, IReportService reportService)
     {
         _adminService = adminService;
+        _reportService = reportService;
     }
 
     private Guid GetUserId() => Guid.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
@@ -84,6 +86,22 @@ public class AdminController : ControllerBase
     {
         var result = await _adminService.GetJobAdsAsync(search, page, pageSize);
         return Ok(result);
+    }
+
+    [HttpGet("reports")]
+    public async Task<ActionResult<PaginatedResult<AdminReportDto>>> GetReports(
+        [FromQuery] ReportStatus? status = ReportStatus.Open,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10)
+    {
+        return Ok(await _reportService.GetReportsAsync(status, page, pageSize));
+    }
+
+    [HttpPut("reports/{id}/resolve")]
+    public async Task<IActionResult> ResolveReport(Guid id)
+    {
+        await _reportService.ResolveAsync(id, GetUserId());
+        return NoContent();
     }
 
     [HttpDelete("job-ads/{id}")]

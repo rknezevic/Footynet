@@ -26,7 +26,8 @@
     "clubs": "Clubs",
     "users": "Users",
     "jobAds": "Job Ads",
-    "logout": "Logout"
+    "logout": "Logout",
+    "reports": "Reports"
   },
   "enums": {
     "positions": {
@@ -63,6 +64,13 @@
       "LookingForClub": "Looking for a club",
       "OpenToOffers": "Open to offers",
       "NotAvailable": "Not available"
+    },
+    "reportReason": {
+      "Harassment": "Harassment or insults",
+      "Spam": "Spam or advertising",
+      "FakeProfile": "Fake profile or impersonation",
+      "InappropriateContent": "Inappropriate content",
+      "Other": "Other"
     }
   },
   "city": {
@@ -76,7 +84,7 @@
     "reload": "Reload Page"
   },
   "login": {
-    "subtitle": "Sign in to continue to FootyNet",
+    "subtitle": "Sign in to continue to Pojačanje",
     "email": "Email",
     "emailPlaceholder": "you@example.com",
     "password": "Password",
@@ -298,7 +306,8 @@
     "reject": "Reject",
     "loadFailed": "Failed to load dashboard.",
     "approveFailed": "Failed to approve club.",
-    "rejectFailed": "Failed to reject club."
+    "rejectFailed": "Failed to reject club.",
+    "openReports": "Open reports"
   },
   "adminClubs": {
     "title": "Pending Clubs",
@@ -352,7 +361,7 @@
   },
   "auth": {
     "headline": "Where players and clubs find each other",
-    "subline": "FootyNet connects football players and clubs across Croatia — from county leagues to the Treća NL.",
+    "subline": "Pojačanje connects football players and clubs across Croatia — from county leagues to the Treća NL.",
     "point1": "Clubs post open positions in minutes",
     "point2": "Players apply with a complete football profile",
     "point3": "Real-time chat once an application is accepted",
@@ -411,7 +420,7 @@
   },
   "verifyEmail": {
     "successTitle": "Email confirmed!",
-    "successText": "Your account is active. Taking you to FootyNet...",
+    "successText": "Your account is active. Taking you to Pojačanje...",
     "errorTitle": "Confirmation failed",
     "errorHint": "Sign in with your email and password to request a new confirmation link.",
     "backToLogin": "Go to login"
@@ -432,17 +441,17 @@
       "language": "Language",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
-      "home": "FootyNet home"
+      "home": "Pojačanje home"
     },
     "hero": {
       "title": "Where players and clubs find each other",
-      "heading": "FootyNet connects football players with clubs that are looking for them. Build your profile, apply to open positions and talk to clubs directly.",
+      "heading": "Pojačanje connects football players with clubs that are looking for them. Build your profile, apply to open positions and talk to clubs directly.",
       "captionPlayersTitle": "Players",
       "captionPlayersMeta": "Open positions near you",
       "captionClubsTitle": "Clubs",
       "captionClubsMeta": "Applicants for your squad",
       "boardTitle": "Open positions near you",
-      "boardDescription": "Example of the FootyNet job board with three open positions from example clubs.",
+      "boardDescription": "Example of the Pojačanje job board with three open positions from example clubs.",
       "job1Title": "Left back",
       "job1Meta": "4th league · Split · Training Tue/Thu",
       "job2Title": "Goalkeeper",
@@ -466,7 +475,7 @@
       "step2Title": "Find a position",
       "step2Body": "Browse job ads from clubs and apply in a couple of taps.",
       "step3Title": "Talk to the club",
-      "step3Body": "When a club replies, chat with them directly inside FootyNet.",
+      "step3Body": "When a club replies, chat with them directly inside Pojačanje.",
       "cta": "Create your player profile",
       "tile1Description": "Example of a player profile form with position, preferred foot, city and career.",
       "tile2Description": "Example of two job ads, one already applied to.",
@@ -489,7 +498,7 @@
       "eyebrow": "For clubs",
       "steps": "Steps 1-4",
       "ghost": "Clubs",
-      "heading": "How clubs recruit on FootyNet",
+      "heading": "How clubs recruit on Pojačanje",
       "step1Title": "Get approved",
       "step1Desc": "Register your club and an admin checks it before your first ad goes live.",
       "step2Title": "Post a position",
@@ -544,7 +553,7 @@
       "chartDescription": "Example chart of applicants per day, Monday to Saturday: 1, 2, 1, 3, 2 and 6."
     },
     "features": {
-      "eyebrow": "Why FootyNet",
+      "eyebrow": "Why Pojačanje",
       "headingStrong": "Everything a trial needs, in one place,",
       "headingMuted": "with nothing lost in group chats.",
       "leadStrong": "Made for football.",
@@ -568,7 +577,7 @@
     "trust": {
       "label": "(How we keep it fair)",
       "item1Title": "Clubs are checked before they post",
-      "item1Body": "Every club account is reviewed by a FootyNet admin before its first job ad goes live.",
+      "item1Body": "Every club account is reviewed by a Pojačanje admin before its first job ad goes live.",
       "item2Title": "Every account confirms its email",
       "item2Body": "Players and clubs confirm their email address when they sign up, so you know there is a real person on the other side.",
       "item3Title": "Applications go straight to the club",
@@ -605,23 +614,23 @@
       "choiceDescription": "Preview of the registration step where you choose between a player and a club account."
     },
     "faq": {
-      "eyebrow": "FootyNet",
+      "eyebrow": "Pojačanje",
       "heading": "Questions before kick-off.",
-      "intro": "Short answers about joining, club approval and how FootyNet works.",
+      "intro": "Short answers about joining, club approval and how Pojačanje works.",
       "q1": "Who can join as a player?",
       "a1": "Any amateur or semi-professional player looking for a club. You create an account, confirm your email and complete your profile.",
       "q2": "How do clubs get approved?",
-      "a2": "A club registers, then a FootyNet admin reviews the account. Until it is approved, the club sees a pending screen and cannot post job ads.",
+      "a2": "A club registers, then a Pojačanje admin reviews the account. Until it is approved, the club sees a pending screen and cannot post job ads.",
       "q3": "What does it cost?",
       "a3": "Registration does not ask for any payment details. You sign up with your email, a password and your profile.",
       "q4": "Which languages can I use?",
-      "a4": "FootyNet is available in Croatian and English. Switch at any time from the menu.",
+      "a4": "Pojačanje is available in Croatian and English. Switch at any time from the menu.",
       "q5": "How do I talk to a club?",
-      "a5": "Once you have applied, the club can message you and you reply in your FootyNet inbox. You also get an email when a new message arrives.",
+      "a5": "Once you have applied, the club can message you and you reply in your Pojačanje inbox. If you leave a message unread for a few minutes, you also get an email.",
       "q6": "Can I change my availability?",
       "a6": "Yes. Update it on your profile whenever your situation changes, and clubs see the new status straight away.",
-      "q7": "Can I use FootyNet on my phone?",
-      "a7": "Yes. FootyNet works in the browser on phones, tablets and computers, so you can reply to a club from the training ground.",
+      "q7": "Can I use Pojačanje on my phone?",
+      "a7": "Yes. Pojačanje works in the browser on phones, tablets and computers, so you can reply to a club from the training ground.",
       "still": "Still have a question?"
     },
     "closing": {
@@ -629,11 +638,11 @@
       "muted": "Register in a few minutes and let clubs find you."
     },
     "footer": {
-      "description": "FootyNet helps football players find clubs and clubs find players, in Croatian and English.",
+      "description": "Pojačanje helps football players find clubs and clubs find players, in Croatian and English.",
       "explore": "Explore",
       "account": "Account",
       "language": "Language",
-      "copyright": "© {year} FootyNet",
+      "copyright": "© {year} Pojačanje",
       "backToTop": "Back to top",
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
@@ -716,7 +725,8 @@
     "adminDashboard": "Administration",
     "adminClubs": "Clubs",
     "adminUsers": "Users",
-    "adminJobAds": "Job ads"
+    "adminJobAds": "Job ads",
+    "adminReports": "User reports"
   },
   "notFound": {
     "title": "Page not found",
@@ -752,5 +762,33 @@
   "age": {
     "years": "{age, plural, one {# year} other {# years}}",
     "withBirthDate": "{years} ({date})"
+  },
+  "reportUser": {
+    "button": "Report",
+    "title": "Report inappropriate behaviour",
+    "intro": "You are reporting {name}. An administrator will review the report; {name} won't see who sent it.",
+    "reason": "Reason",
+    "details": "Description (optional)",
+    "detailsRequired": "Description",
+    "detailsPlaceholder": "Describe what happened…",
+    "submit": "Send report",
+    "sending": "Sending...",
+    "sentTitle": "Report sent",
+    "sentText": "Thank you. An administrator will review it and act if needed.",
+    "failed": "Sending the report failed"
+  },
+  "adminReports": {
+    "title": "User reports",
+    "subtitle": "Reports of inappropriate behaviour from players and clubs",
+    "open": "Open",
+    "resolved": "Resolved",
+    "emptyOpen": "No open reports",
+    "emptyResolved": "No resolved reports yet",
+    "reportedBy": "reported by {name} ({email})",
+    "inactive": "Deactivated",
+    "resolve": "Mark resolved",
+    "deactivate": "Deactivate user",
+    "loadFailed": "Loading reports failed",
+    "actionFailed": "The action failed"
   }
 }

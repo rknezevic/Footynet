@@ -17,6 +17,7 @@ import Button from '@/components/Button';
 import ErrorMessage from '@/components/ErrorMessage';
 import FormTextarea from '@/components/FormTextarea';
 import Loading from '@/components/Loading';
+import ReportUserButton from '@/components/ReportUserButton';
 
 export default function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -112,6 +113,7 @@ export default function JobDetailPage({ params }: { params: Promise<{ id: string
                 {job.leagueName && <span className="inline-flex items-center gap-1"><Trophy className="h-3.5 w-3.5" />{job.leagueName}</span>}
               </p>
               {job.clubDescription && <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-700">{job.clubDescription}</p>}
+              <div className="mt-3 -ml-3"><ReportUserButton userId={job.clubId} name={job.clubName} /></div>
             </div>
           </div>
         </Card>

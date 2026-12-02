@@ -34,6 +34,24 @@ public class AuthController : ControllerBase
         return Ok(response);
     }
 
+    // New access + refresh token in exchange for a valid refresh token (no access token needed)
+    [HttpPost("refresh")]
+    // Not limited per IP: many users can share one address (mobile networks), a refresh token can't be
+    // guessed, and a refused refresh would sign people out
+    [DisableRateLimiting]
+    public async Task<ActionResult<AuthResponseDto>> Refresh(RefreshTokenDto dto)
+    {
+        return Ok(await _userService.RefreshAsync(dto.RefreshToken));
+    }
+
+    [HttpPost("logout")]
+    [DisableRateLimiting]
+    public async Task<IActionResult> Logout(RefreshTokenDto dto)
+    {
+        await _userService.LogoutAsync(dto.RefreshToken);
+        return NoContent();
+    }
+
     [HttpPost("verify-email")]
     public async Task<ActionResult<AuthResponseDto>> VerifyEmail(VerifyEmailDto dto)
     {

@@ -6,6 +6,7 @@ public class AdminDashboardDto
     public int ClubCount { get; set; }
     public int JobAdCount { get; set; }
     public int PendingClubCount { get; set; }
+    public int OpenReportCount { get; set; }
 }
 
 public class PendingClubDto

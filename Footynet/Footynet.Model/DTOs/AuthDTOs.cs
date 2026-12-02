@@ -33,7 +33,10 @@ public class RegisterDto
 
 public class AuthResponseDto
 {
+    // Short-lived access token (JWT) sent with every request
     public string Token { get; set; } = string.Empty;
+    // Long-lived token for POST /api/Auth/refresh, which returns a new pair
+    public string RefreshToken { get; set; } = string.Empty;
     public RoleType Role { get; set; }
     public Guid UserId { get; set; }
     public bool? IsApproved { get; set; }
@@ -49,6 +52,11 @@ public class VerifyEmailDto
 public class ResendVerificationDto
 {
     public string Email { get; set; } = string.Empty;
+}
+
+public class RefreshTokenDto
+{
+    public string RefreshToken { get; set; } = string.Empty;
 }
 
 public class ForgotPasswordDto

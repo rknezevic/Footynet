@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Building2, Clock, Megaphone, UserRound, CheckCircle2 } from 'lucide-react';
+import { Building2, Clock, Flag, Megaphone, UserRound, CheckCircle2 } from 'lucide-react';
 import { adminService } from '@/lib/admin';
 import { AdminDashboardDto, PendingClubDto, PaginatedResult } from '@/types';
 import PageShell from '@/components/PageShell';
@@ -62,6 +62,7 @@ export default function AdminDashboard() {
     { label: t('clubs'), value: stats.clubCount, icon: Building2, tone: 'bg-sky-50 text-sky-600' },
     { label: t('jobAds'), value: stats.jobAdCount, icon: Megaphone, tone: 'bg-violet-50 text-violet-600' },
     { label: t('pendingClubs'), value: stats.pendingClubCount, icon: Clock, tone: 'bg-amber-50 text-amber-600' },
+    { label: t('openReports'), value: stats.openReportCount, icon: Flag, tone: 'bg-red-50 text-red-600' },
   ];
 
   return (
@@ -70,7 +71,7 @@ export default function AdminDashboard() {
 
       {error && <div className="mb-6"><ErrorMessage message={error} /></div>}
 
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {statCards.map(stat => (
           <Card key={stat.label} hover className="flex items-center gap-4">
             <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${stat.tone}`}><stat.icon className="h-6 w-6" /></div>

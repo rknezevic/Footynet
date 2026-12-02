@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Briefcase, Building2, FileText, LayoutDashboard, Megaphone, MessageCircle, UserRound, Users } from 'lucide-react';
+import { Briefcase, Building2, FileText, Flag, LayoutDashboard, Megaphone, MessageCircle, UserRound, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useChat } from '@/contexts/ChatContext';
@@ -34,6 +34,7 @@ export const NAV_CONFIG: Record<RoleType, NavConfigItem[]> = {
     { href: '/admin/clubs', labelKey: 'clubs', icon: Building2 },
     { href: '/admin/users', labelKey: 'users', icon: Users },
     { href: '/admin/job-ads', labelKey: 'jobAds', icon: Megaphone },
+    { href: '/admin/reports', labelKey: 'reports', icon: Flag },
   ],
 };
 

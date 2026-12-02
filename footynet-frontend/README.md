@@ -1,6 +1,6 @@
 # Footynet – Frontend
 
-Next.js 15 (App Router) + React 19 + TypeScript frontend for Footynet. See the [main README](../README.md) for the project overview, architecture and backend setup.
+Next.js 15 (App Router) + React 19 + TypeScript frontend for Pojačanje (repository name: Footynet). See the [main README](../README.md) for the project overview, architecture and backend setup.
 
 ## Setup
 

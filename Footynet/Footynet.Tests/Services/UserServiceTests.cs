@@ -15,6 +15,7 @@ public class UserServiceTests
 {
     private readonly Mock<IUserRepository> _userRepository = new();
     private readonly Mock<IJwtService> _jwtService = new();
+    private readonly Mock<IRefreshTokenRepository> _refreshTokens = new();
     private readonly List<EmailMessage> _sentEmails = [];
     private readonly UserService _service;
 
@@ -24,7 +25,7 @@ public class UserServiceTests
         _userRepository.Setup(r => r.CreateAsync(It.IsAny<User>())).ReturnsAsync((User u) => u);
         var emailQueue = new Mock<IEmailQueue>();
         emailQueue.Setup(q => q.Enqueue(It.IsAny<EmailMessage>())).Callback<EmailMessage>(_sentEmails.Add);
-        _service = new UserService(_userRepository.Object, _jwtService.Object, emailQueue.Object,
+        _service = new UserService(_userRepository.Object, _jwtService.Object, emailQueue.Object, _refreshTokens.Object,
             Options.Create(new AppOptions { FrontendUrl = "https://footynet.test" }));
     }
 
@@ -146,7 +147,7 @@ public class UserServiceTests
     {
         var emailQueue = new Mock<IEmailQueue>();
         emailQueue.Setup(q => q.Enqueue(It.IsAny<EmailMessage>())).Callback<EmailMessage>(_sentEmails.Add);
-        var service = new UserService(_userRepository.Object, _jwtService.Object, emailQueue.Object,
+        var service = new UserService(_userRepository.Object, _jwtService.Object, emailQueue.Object, _refreshTokens.Object,
             Options.Create(new AppOptions { FrontendUrl = "https://footynet.test", AdminNotificationEmails = ["vlasnik@example.com"] }));
         Club? created = null;
         _userRepository.Setup(r => r.CreateAsync(It.IsAny<User>())).ReturnsAsync((User u) => { created = (Club)u; return u; });

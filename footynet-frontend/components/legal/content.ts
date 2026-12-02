@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/config';
 
-// Who runs FootyNet, shown in the Privacy Policy and Terms of Use
+// Who runs Pojačanje, shown in the Privacy Policy and Terms of Use
 export const OPERATOR = {
   name: 'Robert Knežević',
   email: 'knezevic3112@gmail.com',
@@ -28,7 +28,7 @@ export interface LegalDocument {
 export const PRIVACY: Record<Locale, LegalDocument> = {
   hr: {
     title: 'Pravila privatnosti',
-    intro: 'FootyNet povezuje nogometaše i klubove. Ova pravila objašnjavaju koje osobne podatke prikupljamo, zašto, s kim ih dijelimo i koja prava imate prema Općoj uredbi o zaštiti podataka (GDPR).',
+    intro: 'Pojačanje povezuje nogometaše i klubove. Ova pravila objašnjavaju koje osobne podatke prikupljamo, zašto, s kim ih dijelimo i koja prava imate prema Općoj uredbi o zaštiti podataka (GDPR).',
     sections: [
       {
         heading: '1. Voditelj obrade',
@@ -112,7 +112,7 @@ export const PRIVACY: Record<Locale, LegalDocument> = {
   },
   en: {
     title: 'Privacy Policy',
-    intro: 'FootyNet connects football players and clubs. This policy explains what personal data we collect, why, who we share it with and what rights you have under the General Data Protection Regulation (GDPR).',
+    intro: 'Pojačanje connects football players and clubs. This policy explains what personal data we collect, why, who we share it with and what rights you have under the General Data Protection Regulation (GDPR).',
     sections: [
       {
         heading: '1. Data controller',
@@ -199,11 +199,11 @@ export const PRIVACY: Record<Locale, LegalDocument> = {
 export const TERMS: Record<Locale, LegalDocument> = {
   hr: {
     title: 'Uvjeti korištenja',
-    intro: 'Registracijom na FootyNet prihvaćate ove uvjete. Molimo vas da ih pročitate.',
+    intro: 'Registracijom na Pojačanje prihvaćate ove uvjete. Molimo vas da ih pročitate.',
     sections: [
       {
         heading: '1. O usluzi',
-        paragraphs: [`FootyNet je platforma na kojoj nogometaši objavljuju profile, a klubovi oglase za igrače. Platformu vodi ${OPERATOR.name}. Usluga je besplatna.`],
+        paragraphs: [`Pojačanje je platforma na kojoj nogometaši objavljuju profile, a klubovi oglase za igrače. Platformu vodi ${OPERATOR.name}. Usluga je besplatna.`],
       },
       {
         heading: '2. Račun',
@@ -232,7 +232,7 @@ export const TERMS: Record<Locale, LegalDocument> = {
       {
         heading: '5. Odgovornost',
         paragraphs: [
-          'FootyNet samo povezuje igrače i klubove i nije strana u dogovorima koje sklope. Ne jamčimo točnost profila i oglasa niti ishod prijava.',
+          'Pojačanje samo povezuje igrače i klubove i nije strana u dogovorima koje sklope. Ne jamčimo točnost profila i oglasa niti ishod prijava.',
           'Uslugu pružamo "kakva jest" i ne jamčimo neprekidan rad. Odgovaramo samo za štetu nastalu namjerno ili krajnjom nepažnjom.',
         ],
       },
@@ -255,11 +255,11 @@ export const TERMS: Record<Locale, LegalDocument> = {
   },
   en: {
     title: 'Terms of Use',
-    intro: 'By registering on FootyNet you accept these terms. Please read them.',
+    intro: 'By registering on Pojačanje you accept these terms. Please read them.',
     sections: [
       {
         heading: '1. The service',
-        paragraphs: [`FootyNet is a platform where football players publish profiles and clubs post ads for players. It is run by ${OPERATOR.name}. The service is free.`],
+        paragraphs: [`Pojačanje is a platform where football players publish profiles and clubs post ads for players. It is run by ${OPERATOR.name}. The service is free.`],
       },
       {
         heading: '2. Your account',
@@ -288,7 +288,7 @@ export const TERMS: Record<Locale, LegalDocument> = {
       {
         heading: '5. Liability',
         paragraphs: [
-          'FootyNet only connects players and clubs and is not a party to any agreement they make. We do not guarantee the accuracy of profiles or job ads, or the outcome of applications.',
+          'Pojačanje only connects players and clubs and is not a party to any agreement they make. We do not guarantee the accuracy of profiles or job ads, or the outcome of applications.',
           'The service is provided "as is" without a guarantee of uninterrupted operation. We are liable only for damage caused intentionally or by gross negligence.',
         ],
       },

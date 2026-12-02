@@ -235,10 +235,10 @@
     <value>Hi {0},</value>
   </data>
   <data name="Email.Verification.Subject" xml:space="preserve">
-    <value>Confirm your FootyNet email address</value>
+    <value>Confirm your Pojačanje email address</value>
   </data>
   <data name="Email.Verification.Intro" xml:space="preserve">
-    <value>Thanks for signing up to FootyNet! Please confirm your email address to activate your account.</value>
+    <value>Thanks for signing up to Pojačanje! Please confirm your email address to activate your account.</value>
   </data>
   <data name="Email.Verification.Button" xml:space="preserve">
     <value>Confirm email address</value>
@@ -247,7 +247,7 @@
     <value>The link is valid for 24 hours. If you didn't create an account, you can ignore this email.</value>
   </data>
   <data name="Email.PasswordReset.Subject" xml:space="preserve">
-    <value>Reset your FootyNet password</value>
+    <value>Reset your Pojačanje password</value>
   </data>
   <data name="Email.PasswordReset.Intro" xml:space="preserve">
     <value>We received a request to reset your password. Click the button below to choose a new one.</value>
@@ -262,7 +262,7 @@
     <value>New message from {0}</value>
   </data>
   <data name="Email.NewMessage.Intro" xml:space="preserve">
-    <value>{0} sent you a message on FootyNet:</value>
+    <value>{0} sent you a message on Pojačanje:</value>
   </data>
   <data name="Email.NewMessage.Button" xml:space="preserve">
     <value>Open conversation</value>
@@ -271,7 +271,7 @@
     <value>You get this email because you haven't read the message for a few minutes. You can turn message emails off on your profile.</value>
   </data>
   <data name="Email.Unread.Subject" xml:space="preserve">
-    <value>Unread messages on FootyNet ({0})</value>
+    <value>Unread messages on Pojačanje ({0})</value>
   </data>
   <data name="Email.Unread.Intro" xml:space="preserve">
     <value>You haven't read these messages yet:</value>
@@ -289,7 +289,7 @@
     <value>Review clubs</value>
   </data>
   <data name="Email.AdminNewClub.Footer" xml:space="preserve">
-    <value>You get this email because you are a FootyNet administrator.</value>
+    <value>You get this email because you are a Pojačanje administrator.</value>
   </data>
   <data name="Email.ClubApproved.Subject" xml:space="preserve">
     <value>Your club has been approved</value>
@@ -307,6 +307,66 @@
     <value>Unfortunately, the registration of {0} was not approved. If you think this is a mistake, contact us through the details in the Terms of Use.</value>
   </data>
   <data name="Email.ClubDecision.Footer" xml:space="preserve">
-    <value>You get this email because you registered a club on FootyNet.</value>
+    <value>You get this email because you registered a club on Pojačanje.</value>
+  </data>
+  <data name="Report.NotFound" xml:space="preserve">
+    <value>Report not found</value>
+  </data>
+  <data name="Report.Self" xml:space="preserve">
+    <value>You can't report yourself</value>
+  </data>
+  <data name="Report.AlreadyReported" xml:space="preserve">
+    <value>You have already reported this user. An administrator will review it.</value>
+  </data>
+  <data name="Report.Reason.Harassment" xml:space="preserve">
+    <value>Harassment or insults</value>
+  </data>
+  <data name="Report.Reason.Spam" xml:space="preserve">
+    <value>Spam or advertising</value>
+  </data>
+  <data name="Report.Reason.FakeProfile" xml:space="preserve">
+    <value>Fake profile or impersonation</value>
+  </data>
+  <data name="Report.Reason.InappropriateContent" xml:space="preserve">
+    <value>Inappropriate content</value>
+  </data>
+  <data name="Report.Reason.Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Validation.ReportUserRequired" xml:space="preserve">
+    <value>Choose the user you are reporting</value>
+  </data>
+  <data name="Validation.ReportReasonInvalid" xml:space="preserve">
+    <value>Choose a reason</value>
+  </data>
+  <data name="Validation.ReportDetailsRequired" xml:space="preserve">
+    <value>Describe what happened</value>
+  </data>
+  <data name="Validation.ReportDetailsTooLong" xml:space="preserve">
+    <value>The description must be under 1000 characters</value>
+  </data>
+  <data name="Email.Report.Subject" xml:space="preserve">
+    <value>New report: {0}</value>
+  </data>
+  <data name="Email.Report.Intro" xml:space="preserve">
+    <value>A user has reported inappropriate behaviour. Review the report and take action if needed.</value>
+  </data>
+  <data name="Email.Report.Reported" xml:space="preserve">
+    <value>Reported user</value>
+  </data>
+  <data name="Email.Report.Reason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Email.Report.Reporter" xml:space="preserve">
+    <value>Reported by</value>
+  </data>
+  <data name="Email.Report.Details" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Email.Report.Button" xml:space="preserve">
+    <value>Review reports</value>
+  </data>
+  <data name="Auth.SessionExpired" xml:space="preserve">
+    <value>Your session has expired. Please sign in again.</value>
   </data>
 </root>

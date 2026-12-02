@@ -16,7 +16,7 @@ public class EmailOptions
     public string? Username { get; set; }
     public string? Password { get; set; }
     public string FromAddress { get; set; } = "no-reply@footynet.app";
-    public string FromName { get; set; } = "FootyNet";
+    public string FromName { get; set; } = "Pojačanje";
 }
 
 public interface IEmailSender

@@ -81,7 +81,10 @@ export interface ResetPasswordDto {
 }
 
 export interface AuthResponseDto {
+  // Access token (JWT), valid 15 minutes
   token: string;
+  // Exchanged at /Auth/refresh for a new pair; valid 30 days, single use
+  refreshToken?: string;
   role: RoleType;
   userId: string;
   isApproved?: boolean;
@@ -213,6 +216,44 @@ export interface AdminDashboardDto {
   clubCount: number;
   jobAdCount: number;
   pendingClubCount: number;
+  openReportCount: number;
+}
+
+// Same numbers as the backend's ReportReason / ReportStatus
+export enum ReportReason {
+  Harassment = 0,
+  Spam = 1,
+  FakeProfile = 2,
+  InappropriateContent = 3,
+  Other = 4
+}
+
+export enum ReportStatus {
+  Open = 0,
+  Resolved = 1
+}
+
+export interface CreateReportDto {
+  reportedUserId: string;
+  reason: ReportReason;
+  // Required for ReportReason.Other
+  details?: string;
+}
+
+export interface AdminReportDto {
+  id: string;
+  reason: ReportReason;
+  details?: string | null;
+  createdAt: string;
+  status: ReportStatus;
+  reporterId: string;
+  reporterName: string;
+  reporterEmail: string;
+  reportedUserId: string;
+  reportedName: string;
+  reportedEmail: string;
+  reportedRole: RoleType;
+  reportedIsActive: boolean;
 }
 
 export interface PendingClubDto {

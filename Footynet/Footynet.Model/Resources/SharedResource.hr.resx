@@ -235,10 +235,10 @@
     <value>Bok {0},</value>
   </data>
   <data name="Email.Verification.Subject" xml:space="preserve">
-    <value>Potvrdite svoju email adresu za FootyNet</value>
+    <value>Potvrdite svoju email adresu za Pojačanje</value>
   </data>
   <data name="Email.Verification.Intro" xml:space="preserve">
-    <value>Hvala na registraciji na FootyNet! Potvrdite svoju email adresu kako biste aktivirali račun.</value>
+    <value>Hvala na registraciji na Pojačanju! Potvrdite svoju email adresu kako biste aktivirali račun.</value>
   </data>
   <data name="Email.Verification.Button" xml:space="preserve">
     <value>Potvrdi email adresu</value>
@@ -247,7 +247,7 @@
     <value>Link vrijedi 24 sata. Ako niste otvorili račun, slobodno zanemarite ovu poruku.</value>
   </data>
   <data name="Email.PasswordReset.Subject" xml:space="preserve">
-    <value>Promjena lozinke za FootyNet</value>
+    <value>Promjena lozinke za Pojačanje</value>
   </data>
   <data name="Email.PasswordReset.Intro" xml:space="preserve">
     <value>Primili smo zahtjev za promjenu vaše lozinke. Kliknite gumb ispod i odaberite novu.</value>
@@ -262,7 +262,7 @@
     <value>Nova poruka od: {0}</value>
   </data>
   <data name="Email.NewMessage.Intro" xml:space="preserve">
-    <value>{0} vam je poslao poruku na FootyNetu:</value>
+    <value>{0} vam je poslao poruku na Pojačanju:</value>
   </data>
   <data name="Email.NewMessage.Button" xml:space="preserve">
     <value>Otvori razgovor</value>
@@ -271,7 +271,7 @@
     <value>Ovaj email dobivate jer poruku niste pročitali nekoliko minuta. Obavijesti o porukama možete isključiti na svom profilu.</value>
   </data>
   <data name="Email.Unread.Subject" xml:space="preserve">
-    <value>Nepročitane poruke na FootyNetu ({0})</value>
+    <value>Nepročitane poruke na Pojačanju ({0})</value>
   </data>
   <data name="Email.Unread.Intro" xml:space="preserve">
     <value>Ove poruke još niste pročitali:</value>
@@ -289,7 +289,7 @@
     <value>Pregledaj klubove</value>
   </data>
   <data name="Email.AdminNewClub.Footer" xml:space="preserve">
-    <value>Ovaj email dobivate jer ste administrator FootyNeta.</value>
+    <value>Ovaj email dobivate jer ste administrator Pojačanja.</value>
   </data>
   <data name="Email.ClubApproved.Subject" xml:space="preserve">
     <value>Vaš klub je odobren</value>
@@ -307,6 +307,66 @@
     <value>Nažalost, registracija kluba {0} nije odobrena. Ako mislite da je riječ o pogrešci, javite nam se putem kontakta navedenog u Uvjetima korištenja.</value>
   </data>
   <data name="Email.ClubDecision.Footer" xml:space="preserve">
-    <value>Ovaj email dobivate jer ste registrirali klub na FootyNetu.</value>
+    <value>Ovaj email dobivate jer ste registrirali klub na Pojačanju.</value>
+  </data>
+  <data name="Report.NotFound" xml:space="preserve">
+    <value>Prijava nije pronađena</value>
+  </data>
+  <data name="Report.Self" xml:space="preserve">
+    <value>Ne možete prijaviti sami sebe</value>
+  </data>
+  <data name="Report.AlreadyReported" xml:space="preserve">
+    <value>Ovog korisnika ste već prijavili. Administrator će pregledati prijavu.</value>
+  </data>
+  <data name="Report.Reason.Harassment" xml:space="preserve">
+    <value>Uznemiravanje ili vrijeđanje</value>
+  </data>
+  <data name="Report.Reason.Spam" xml:space="preserve">
+    <value>Spam ili reklame</value>
+  </data>
+  <data name="Report.Reason.FakeProfile" xml:space="preserve">
+    <value>Lažni profil ili lažno predstavljanje</value>
+  </data>
+  <data name="Report.Reason.InappropriateContent" xml:space="preserve">
+    <value>Neprimjeren sadržaj</value>
+  </data>
+  <data name="Report.Reason.Other" xml:space="preserve">
+    <value>Drugo</value>
+  </data>
+  <data name="Validation.ReportUserRequired" xml:space="preserve">
+    <value>Odaberite korisnika kojeg prijavljujete</value>
+  </data>
+  <data name="Validation.ReportReasonInvalid" xml:space="preserve">
+    <value>Odaberite razlog</value>
+  </data>
+  <data name="Validation.ReportDetailsRequired" xml:space="preserve">
+    <value>Opišite što se dogodilo</value>
+  </data>
+  <data name="Validation.ReportDetailsTooLong" xml:space="preserve">
+    <value>Opis mora imati manje od 1000 znakova</value>
+  </data>
+  <data name="Email.Report.Subject" xml:space="preserve">
+    <value>Nova prijava: {0}</value>
+  </data>
+  <data name="Email.Report.Intro" xml:space="preserve">
+    <value>Stigla je prijava neprimjerenog ponašanja. Pregledajte je i po potrebi poduzmite mjere.</value>
+  </data>
+  <data name="Email.Report.Reported" xml:space="preserve">
+    <value>Prijavljeni korisnik</value>
+  </data>
+  <data name="Email.Report.Reason" xml:space="preserve">
+    <value>Razlog</value>
+  </data>
+  <data name="Email.Report.Reporter" xml:space="preserve">
+    <value>Pošiljatelj prijave</value>
+  </data>
+  <data name="Email.Report.Details" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="Email.Report.Button" xml:space="preserve">
+    <value>Pregledaj prijave</value>
+  </data>
+  <data name="Auth.SessionExpired" xml:space="preserve">
+    <value>Prijava je istekla. Prijavite se ponovno.</value>
   </data>
 </root>

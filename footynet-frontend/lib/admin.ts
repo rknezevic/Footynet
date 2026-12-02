@@ -4,7 +4,9 @@ import {
   PendingClubDto,
   AdminUserDto,
   AdminJobAdDto,
+  AdminReportDto,
   PaginatedResult,
+  ReportStatus,
 } from '@/types';
 
 export const adminService = {
@@ -18,6 +20,17 @@ export const adminService = {
       params: { page, pageSize },
     });
     return response.data;
+  },
+
+  async getReports(status: ReportStatus, page = 1, pageSize = 10): Promise<PaginatedResult<AdminReportDto>> {
+    const response = await api.get<PaginatedResult<AdminReportDto>>('/Admin/reports', {
+      params: { status, page, pageSize },
+    });
+    return response.data;
+  },
+
+  async resolveReport(id: string): Promise<void> {
+    await api.put(`/Admin/reports/${id}/resolve`);
   },
 
   async approveClub(id: string): Promise<void> {

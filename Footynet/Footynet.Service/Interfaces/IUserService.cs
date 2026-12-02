@@ -8,6 +8,8 @@ public interface IUserService
     Task<AuthResponseDto> RegisterAsync(RegisterDto dto);
     Task<AuthResponseDto> LoginAsync(LoginDto dto);
     Task<AuthResponseDto> VerifyEmailAsync(string token);
+    Task<AuthResponseDto> RefreshAsync(string refreshToken);
+    Task LogoutAsync(string refreshToken);
     Task ResendConfirmationAsync(string email);
     Task ForgotPasswordAsync(string email);
     Task ResetPasswordAsync(ResetPasswordDto dto);

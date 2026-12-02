@@ -33,7 +33,8 @@ public class JwtService : IJwtService
             issuer: _configuration["Jwt:Issuer"],
             audience: _configuration["Jwt:Audience"],
             claims: claims,
-            expires: DateTime.UtcNow.AddHours(24),
+            // Short-lived: the frontend renews it with the refresh token, so a stolen or revoked one stops working soon
+            expires: DateTime.UtcNow.AddMinutes(_configuration.GetValue("Jwt:AccessTokenMinutes", 15)),
             signingCredentials: credentials
         );
 

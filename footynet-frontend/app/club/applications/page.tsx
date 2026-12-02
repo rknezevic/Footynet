@@ -21,6 +21,7 @@ import Modal from '@/components/Modal';
 import Pagination from '@/components/Pagination';
 import PlayerProfileDetails from '@/components/PlayerProfileDetails';
 import { useConfirm } from '@/components/ConfirmDialog';
+import ReportUserButton from '@/components/ReportUserButton';
 
 export default function ClubApplications() {
   const [jobAds, setJobAds] = useState<any[]>([]);
@@ -167,7 +168,10 @@ export default function ClubApplications() {
           size="lg"
           title={<span className="flex items-center gap-3"><Avatar name={fullName(viewingPlayer)} photo={viewingPlayer.photoUrl} />{fullName(viewingPlayer)}</span>}
           onClose={() => setViewingPlayer(null)}
-          footer={<Button variant="secondary" onClick={() => setViewingPlayer(null)}>{tCommon('close')}</Button>}
+          footer={<>
+            <ReportUserButton userId={viewingPlayer.id} name={fullName(viewingPlayer)} />
+            <Button variant="secondary" onClick={() => setViewingPlayer(null)}>{tCommon('close')}</Button>
+          </>}
         >
           <div className="mb-5 flex flex-wrap items-center gap-2">
             <AvailabilityBadge status={viewingPlayer.availability} />

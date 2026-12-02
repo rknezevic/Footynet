@@ -1,4 +1,5 @@
 import { HubConnection, HubConnectionBuilder, LogLevel } from '@microsoft/signalr';
+import { getFreshAccessToken } from '@/lib/session';
 
 // NEXT_PUBLIC_API_URL points at ".../api"; the hub lives next to it at ".../hubs/chat"
 const HUB_URL = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/api\/?$/, '') + '/hubs/chat';
@@ -16,8 +17,8 @@ export const retryDelay = (attempt: number) => [0, 2_000, 5_000, 10_000].at(atte
 export function createChatConnection(): HubConnection {
   return new HubConnectionBuilder()
     .withUrl(HUB_URL, {
-      // Read on every (re)connect so a fresh token after login is picked up
-      accessTokenFactory: () => localStorage.getItem('token') ?? '',
+      // Called on every (re)connect: renews the 15-minute access token first when it is about to expire
+      accessTokenFactory: async () => (await getFreshAccessToken()) ?? '',
     })
     // Never gives up after a dropped connection (the default stops after four tries, about 40 s)
     .withAutomaticReconnect({ nextRetryDelayInMilliseconds: ctx => retryDelay(ctx.previousRetryCount) })

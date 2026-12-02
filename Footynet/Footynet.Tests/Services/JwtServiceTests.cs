@@ -37,12 +37,12 @@ public class JwtServiceTests
     }
 
     [Fact]
-    public void GenerateToken_ExpiresInAbout24Hours()
+    public void GenerateToken_ExpiresInFifteenMinutes()
     {
         var token = new JwtSecurityTokenHandler().ReadJwtToken(
             _service.GenerateToken(new Club { Id = Guid.NewGuid(), Email = "klub@example.com" }));
 
-        var expectedExpiry = DateTime.UtcNow.AddHours(24);
+        var expectedExpiry = DateTime.UtcNow.AddMinutes(15);
         Assert.InRange(token.ValidTo, expectedExpiry.AddMinutes(-1), expectedExpiry.AddMinutes(1));
     }
 }

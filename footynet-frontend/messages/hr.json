@@ -26,7 +26,8 @@
     "clubs": "Klubovi",
     "users": "Korisnici",
     "jobAds": "Oglasi",
-    "logout": "Odjava"
+    "logout": "Odjava",
+    "reports": "Prijave"
   },
   "enums": {
     "positions": {
@@ -63,6 +64,13 @@
       "LookingForClub": "Tražim klub",
       "OpenToOffers": "Otvoren za ponude",
       "NotAvailable": "Nisam dostupan"
+    },
+    "reportReason": {
+      "Harassment": "Uznemiravanje ili vrijeđanje",
+      "Spam": "Spam ili reklame",
+      "FakeProfile": "Lažni profil ili lažno predstavljanje",
+      "InappropriateContent": "Neprimjeren sadržaj",
+      "Other": "Drugo"
     }
   },
   "city": {
@@ -76,7 +84,7 @@
     "reload": "Ponovno učitaj stranicu"
   },
   "login": {
-    "subtitle": "Prijavite se za nastavak na FootyNet",
+    "subtitle": "Prijavite se za nastavak na Pojačanje",
     "email": "Email",
     "emailPlaceholder": "vi@primjer.hr",
     "password": "Lozinka",
@@ -298,7 +306,8 @@
     "reject": "Odbij",
     "loadFailed": "Učitavanje nadzorne ploče nije uspjelo.",
     "approveFailed": "Odobravanje kluba nije uspjelo.",
-    "rejectFailed": "Odbijanje kluba nije uspjelo."
+    "rejectFailed": "Odbijanje kluba nije uspjelo.",
+    "openReports": "Otvorene prijave"
   },
   "adminClubs": {
     "title": "Klubovi na čekanju",
@@ -352,7 +361,7 @@
   },
   "auth": {
     "headline": "Mjesto gdje se igrači i klubovi pronalaze",
-    "subline": "FootyNet povezuje nogometaše i klubove diljem Hrvatske — od županijskih liga do Treće NL.",
+    "subline": "Pojačanje povezuje nogometaše i klubove diljem Hrvatske — od županijskih liga do Treće NL.",
     "point1": "Klubovi objavljuju slobodna mjesta u par minuta",
     "point2": "Igrači se prijavljuju s potpunim nogometnim profilom",
     "point3": "Razgovor u stvarnom vremenu nakon prihvaćene prijave",
@@ -411,7 +420,7 @@
   },
   "verifyEmail": {
     "successTitle": "Email je potvrđen!",
-    "successText": "Vaš račun je aktivan. Preusmjeravamo vas na FootyNet...",
+    "successText": "Vaš račun je aktivan. Preusmjeravamo vas na Pojačanje...",
     "errorTitle": "Potvrda nije uspjela",
     "errorHint": "Prijavite se emailom i lozinkom kako biste zatražili novi link za potvrdu.",
     "backToLogin": "Idi na prijavu"
@@ -432,17 +441,17 @@
       "language": "Jezik",
       "openMenu": "Otvori izbornik",
       "closeMenu": "Zatvori izbornik",
-      "home": "FootyNet početna"
+      "home": "Pojačanje – početna"
     },
     "hero": {
       "title": "Mjesto gdje se igrači i klubovi pronalaze",
-      "heading": "FootyNet povezuje nogometaše s klubovima koji ih traže. Izradi profil, prijavi se na otvorene pozicije i razgovaraj izravno s klubovima.",
+      "heading": "Pojačanje povezuje nogometaše s klubovima koji ih traže. Izradi profil, prijavi se na otvorene pozicije i razgovaraj izravno s klubovima.",
       "captionPlayersTitle": "Igrači",
       "captionPlayersMeta": "Otvorene pozicije u tvojoj blizini",
       "captionClubsTitle": "Klubovi",
       "captionClubsMeta": "Kandidati za tvoju momčad",
       "boardTitle": "Otvorene pozicije u blizini",
-      "boardDescription": "Primjer FootyNet oglasnika s tri otvorene pozicije izmišljenih klubova.",
+      "boardDescription": "Primjer oglasnika na Pojačanju s tri otvorene pozicije izmišljenih klubova.",
       "job1Title": "Lijevi bočni",
       "job1Meta": "4. liga · Split · Treninzi uto/čet",
       "job2Title": "Vratar",
@@ -466,7 +475,7 @@
       "step2Title": "Pronađi poziciju",
       "step2Body": "Pregledaj oglase klubova i prijavi se u nekoliko dodira.",
       "step3Title": "Razgovaraj s klubom",
-      "step3Body": "Kad klub odgovori, dopisuj se s njim izravno na FootyNetu.",
+      "step3Body": "Kad klub odgovori, dopisuj se s njim izravno na Pojačanju.",
       "cta": "Izradi profil igrača",
       "tile1Description": "Primjer obrasca profila igrača s pozicijom, jačom nogom, gradom i karijerom.",
       "tile2Description": "Primjer dva oglasa, na jedan je prijava već poslana.",
@@ -489,7 +498,7 @@
       "eyebrow": "Za klubove",
       "steps": "Koraci 1-4",
       "ghost": "Klubovi",
-      "heading": "Kako klubovi traže igrače na FootyNetu",
+      "heading": "Kako klubovi traže igrače na Pojačanju",
       "step1Title": "Odobrenje",
       "step1Desc": "Registriraj klub, a administrator ga provjerava prije objave prvog oglasa.",
       "step2Title": "Objavi poziciju",
@@ -544,7 +553,7 @@
       "chartDescription": "Primjer grafikona kandidata po danu, od ponedjeljka do subote: 1, 2, 1, 3, 2 i 6."
     },
     "features": {
-      "eyebrow": "Zašto FootyNet",
+      "eyebrow": "Zašto Pojačanje",
       "headingStrong": "Sve što treba za probu, na jednom mjestu,",
       "headingMuted": "bez poruka izgubljenih u grupnim chatovima.",
       "leadStrong": "Napravljeno za nogomet.",
@@ -568,7 +577,7 @@
     "trust": {
       "label": "(Kako čuvamo poštenu igru)",
       "item1Title": "Klubovi se provjeravaju prije objave",
-      "item1Body": "Svaki račun kluba pregledava FootyNet administrator prije nego što prvi oglas postane vidljiv.",
+      "item1Body": "Svaki račun kluba pregledava administrator Pojačanja prije nego što prvi oglas postane vidljiv.",
       "item2Title": "Svaki račun potvrđuje e-poštu",
       "item2Body": "Igrači i klubovi potvrđuju adresu e-pošte pri registraciji, pa znaš da je s druge strane stvarna osoba.",
       "item3Title": "Prijave idu izravno klubu",
@@ -605,23 +614,23 @@
       "choiceDescription": "Prikaz koraka registracije u kojem biraš račun igrača ili kluba."
     },
     "faq": {
-      "eyebrow": "FootyNet",
+      "eyebrow": "Pojačanje",
       "heading": "Pitanja prije početnog udarca.",
-      "intro": "Kratki odgovori o učlanjenju, odobrenju klubova i tome kako FootyNet radi.",
+      "intro": "Kratki odgovori o učlanjenju, odobrenju klubova i tome kako Pojačanje radi.",
       "q1": "Tko se može učlaniti kao igrač?",
       "a1": "Svaki amaterski ili poluprofesionalni igrač koji traži klub. Izradiš račun, potvrdiš e-poštu i dovršiš profil.",
       "q2": "Kako se klubovi odobravaju?",
-      "a2": "Klub se registrira, a zatim FootyNet administrator pregleda račun. Dok nije odobren, klub vidi ekran čekanja i ne može objavljivati oglase.",
+      "a2": "Klub se registrira, a zatim administrator Pojačanja pregleda račun. Dok nije odobren, klub vidi ekran čekanja i ne može objavljivati oglase.",
       "q3": "Koliko košta?",
       "a3": "Registracija ne traži nikakve podatke o plaćanju. Prijavljuješ se e-poštom, lozinkom i svojim profilom.",
       "q4": "Koje jezike mogu koristiti?",
-      "a4": "FootyNet je dostupan na hrvatskom i engleskom. Jezik možeš promijeniti bilo kada u izborniku.",
+      "a4": "Pojačanje je dostupno na hrvatskom i engleskom. Jezik možeš promijeniti bilo kada u izborniku.",
       "q5": "Kako razgovaram s klubom?",
-      "a5": "Nakon prijave klub ti može poslati poruku, a ti odgovaraš u svom FootyNet sandučiću. Za svaku novu poruku dobivaš i e-poštu.",
+      "a5": "Nakon prijave klub ti može poslati poruku, a ti odgovaraš u svom sandučiću na Pojačanju. Ako poruku ne pročitaš u nekoliko minuta, dobiješ i e-poštu.",
       "q6": "Mogu li promijeniti dostupnost?",
       "a6": "Da. Ažuriraj je na profilu kad god se situacija promijeni, a klubovi odmah vide novi status.",
-      "q7": "Mogu li koristiti FootyNet na mobitelu?",
-      "a7": "Da. FootyNet radi u pregledniku na mobitelu, tabletu i računalu, pa klubu možeš odgovoriti i s treninga.",
+      "q7": "Mogu li koristiti Pojačanje na mobitelu?",
+      "a7": "Da. Pojačanje radi u pregledniku na mobitelu, tabletu i računalu, pa klubu možeš odgovoriti i s treninga.",
       "still": "Imaš još pitanja?"
     },
     "closing": {
@@ -629,11 +638,11 @@
       "muted": "Registriraj se za nekoliko minuta i pusti da te klubovi pronađu."
     },
     "footer": {
-      "description": "FootyNet pomaže nogometašima pronaći klub, a klubovima igrače, na hrvatskom i engleskom.",
+      "description": "Pojačanje pomaže nogometašima pronaći klub, a klubovima igrače, na hrvatskom i engleskom.",
       "explore": "Istraži",
       "account": "Račun",
       "language": "Jezik",
-      "copyright": "© {year} FootyNet",
+      "copyright": "© {year} Pojačanje",
       "backToTop": "Natrag na vrh",
       "privacy": "Pravila privatnosti",
       "terms": "Uvjeti korištenja"
@@ -716,7 +725,8 @@
     "adminDashboard": "Administracija",
     "adminClubs": "Klubovi",
     "adminUsers": "Korisnici",
-    "adminJobAds": "Oglasi"
+    "adminJobAds": "Oglasi",
+    "adminReports": "Prijave korisnika"
   },
   "notFound": {
     "title": "Stranica nije pronađena",
@@ -752,5 +762,33 @@
   "age": {
     "years": "{age, plural, one {# godina} few {# godine} other {# godina}}",
     "withBirthDate": "{years} ({date})"
+  },
+  "reportUser": {
+    "button": "Prijavi",
+    "title": "Prijava neprimjerenog ponašanja",
+    "intro": "Prijavljujete korisnika {name}. Administrator će pregledati prijavu, a prijavljeni korisnik neće vidjeti tko ju je poslao.",
+    "reason": "Razlog",
+    "details": "Opis (neobavezno)",
+    "detailsRequired": "Opis",
+    "detailsPlaceholder": "Opišite što se dogodilo…",
+    "submit": "Pošalji prijavu",
+    "sending": "Slanje...",
+    "sentTitle": "Prijava je poslana",
+    "sentText": "Hvala. Administrator će je pregledati i po potrebi poduzeti mjere.",
+    "failed": "Slanje prijave nije uspjelo"
+  },
+  "adminReports": {
+    "title": "Prijave korisnika",
+    "subtitle": "Prijave neprimjerenog ponašanja od igrača i klubova",
+    "open": "Otvorene",
+    "resolved": "Riješene",
+    "emptyOpen": "Nema otvorenih prijava",
+    "emptyResolved": "Još nema riješenih prijava",
+    "reportedBy": "prijavio/la {name} ({email})",
+    "inactive": "Deaktiviran",
+    "resolve": "Označi riješenim",
+    "deactivate": "Deaktiviraj korisnika",
+    "loadFailed": "Učitavanje prijava nije uspjelo",
+    "actionFailed": "Radnja nije uspjela"
   }
 }

@@ -52,7 +52,8 @@ export default function RegisterPage() {
   const [leagues, setLeagues] = useState<League[]>([]);
 
   useEffect(() => {
-    lookupService.getLeagues().then(setLeagues);
+    // Without the API the league list just stays empty; the form shows the error when it is submitted
+    lookupService.getLeagues().then(setLeagues).catch(console.error);
   }, []);
 
   // Landing page links pass ?role=player|club so the matching card is already selected

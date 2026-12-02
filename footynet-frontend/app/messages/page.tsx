@@ -13,6 +13,7 @@ import Avatar from '@/components/Avatar';
 import EmptyState from '@/components/EmptyState';
 import ErrorMessage from '@/components/ErrorMessage';
 import Loading from '@/components/Loading';
+import ReportUserButton from '@/components/ReportUserButton';
 
 interface Conversation {
   userId: string;
@@ -204,6 +205,7 @@ function MessagesView() {
                 </button>
                 <Avatar name={selectedName || '?'} photo={selectedItem?.otherUserPhotoUrl} />
                 <p className="font-semibold text-ink-900">{selectedName}</p>
+                <div className="ml-auto"><ReportUserButton userId={selected.userId} name={selectedName} /></div>
               </header>
 
               <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain bg-ink-50/60 px-4 py-5 sm:px-6">

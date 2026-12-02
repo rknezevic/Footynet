@@ -26,9 +26,10 @@ public class AdminRepository : IAdminRepository
                 (SELECT COUNT(*) FROM ""Users"" WHERE ""UserType"" = 'Player' AND ""IsActive"" = true) AS ""PlayerCount"",
                 (SELECT COUNT(*) FROM ""Users"" WHERE ""UserType"" = 'Club' AND ""IsActive"" = true AND ""IsApproved"" = true) AS ""ClubCount"",
                 (SELECT COUNT(*) FROM ""Users"" WHERE ""UserType"" = 'Club' AND ""IsActive"" = true AND ""IsApproved"" = false) AS ""PendingClubCount"",
-                (SELECT COUNT(*) FROM ""JobAds"" ja JOIN ""Users"" c ON ja.""ClubId"" = c.""Id"" WHERE c.""IsActive"" = true) AS ""JobAdCount""";
+                (SELECT COUNT(*) FROM ""JobAds"" ja JOIN ""Users"" c ON ja.""ClubId"" = c.""Id"" WHERE c.""IsActive"" = true) AS ""JobAdCount"",
+                (SELECT COUNT(*) FROM ""Reports"" WHERE ""Status"" = @open) AS ""OpenReportCount""";
 
-        return await _connection.QuerySingleAsync<AdminDashboardDto>(sql);
+        return await _connection.QuerySingleAsync<AdminDashboardDto>(sql, new { open = ReportStatus.Open });
     }
 
     public async Task<(IEnumerable<PendingClubDto> Items, int TotalCount)> GetPendingClubsAsync(int page, int pageSize)
