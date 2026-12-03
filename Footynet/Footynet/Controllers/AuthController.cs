@@ -21,6 +21,8 @@ public class AuthController : ControllerBase
 
     [HttpPost("register")]
     [EnableRateLimiting(RateLimits.SendsEmail)]
+    // Clubs attach up to 3 documents of 4 MB each, sent as base64 (a third larger)
+    [RequestSizeLimit(17 * 1024 * 1024)]
     public async Task<ActionResult<AuthResponseDto>> Register(RegisterDto dto)
     {
         var response = await _userService.RegisterAsync(dto);

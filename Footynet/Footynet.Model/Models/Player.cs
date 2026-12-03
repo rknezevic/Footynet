@@ -13,6 +13,8 @@ public class Player : User
     public string CountyName { get; set; } = string.Empty;
     public PrefeeredFootType PrefeeredFootType { get; set; }
     public AvailabilityStatus Availability { get; set; } = AvailabilityStatus.LookingForClub;
+    // Link to the player's page on HNS Semafor (optional, see HnsSemafor)
+    public string? HnsProfileUrl { get; set; }
 
     public ICollection<JobApplication> Applications { get; set; } = [];
     public ICollection<PlayerCareerEntry> CareerEntries { get; set; } = [];

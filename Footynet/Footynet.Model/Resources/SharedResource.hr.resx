@@ -369,4 +369,25 @@
   <data name="Auth.SessionExpired" xml:space="preserve">
     <value>Prijava je istekla. Prijavite se ponovno.</value>
   </data>
+  <data name="ClubDocument.Required" xml:space="preserve">
+    <value>Priložite barem jedan dokument kojim dokazujete da smijete registrirati klub.</value>
+  </data>
+  <data name="ClubDocument.TooMany" xml:space="preserve">
+    <value>Možete priložiti najviše 3 dokumenta.</value>
+  </data>
+  <data name="ClubDocument.Empty" xml:space="preserve">
+    <value>Jedna od priloženih datoteka je prazna.</value>
+  </data>
+  <data name="ClubDocument.TooLarge" xml:space="preserve">
+    <value>Svaki dokument može imati najviše 4 MB.</value>
+  </data>
+  <data name="ClubDocument.InvalidType" xml:space="preserve">
+    <value>Dokumenti moraju biti PDF, JPG, PNG ili WebP datoteke.</value>
+  </data>
+  <data name="ClubDocument.NotFound" xml:space="preserve">
+    <value>Dokument nije pronađen.</value>
+  </data>
+  <data name="Validation.InvalidHnsProfileUrl" xml:space="preserve">
+    <value>Upišite poveznicu na svoj profil na HNS Semaforu (https://semafor.hns.family/...).</value>
+  </data>
 </root>

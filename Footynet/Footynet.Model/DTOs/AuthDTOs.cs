@@ -25,10 +25,20 @@ public class RegisterDto
     public string? City { get; set; }
     public string? County { get; set; }
     public PrefeeredFootType? PrefeeredFootType { get; set; }
+    public string? HnsProfileUrl { get; set; }
 
     // Club fields
     public string? Name { get; set; }
     public Guid? LeagueId { get; set; }
+    // Proof that the person may register the club (1 to ClubDocumentRules.MaxFiles files)
+    public List<RegisterDocumentDto>? Documents { get; set; }
+}
+
+public class RegisterDocumentDto
+{
+    public string FileName { get; set; } = string.Empty;
+    // The file's bytes, sent as a base64 string in the JSON
+    public byte[] Data { get; set; } = [];
 }
 
 public class AuthResponseDto

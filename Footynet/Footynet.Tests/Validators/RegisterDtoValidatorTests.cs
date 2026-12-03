@@ -33,8 +33,73 @@ public class RegisterDtoValidatorTests
         Role = RoleType.Club,
         AcceptTerms = true,
         Name = "NK Primjer",
-        LeagueId = Guid.NewGuid()
+        LeagueId = Guid.NewGuid(),
+        Documents = [new RegisterDocumentDto { FileName = "ovlastenje.pdf", Data = Pdf }]
     };
+
+    private static readonly byte[] Pdf = "%PDF-1.7\n1 0 obj\n"u8.ToArray();
+
+    [Fact]
+    public void Club_WithoutDocuments_Fails()
+    {
+        var dto = ValidClub();
+        dto.Documents = [];
+        _validator.TestValidate(dto).ShouldHaveValidationErrorFor(x => x.Documents);
+        dto.Documents = null;
+        _validator.TestValidate(dto).ShouldHaveValidationErrorFor(x => x.Documents);
+    }
+
+    [Fact]
+    public void Club_WithTooManyDocuments_Fails()
+    {
+        var dto = ValidClub();
+        dto.Documents = Enumerable.Range(0, 4).Select(i => new RegisterDocumentDto { FileName = $"{i}.pdf", Data = Pdf }).ToList();
+        _validator.TestValidate(dto).ShouldHaveValidationErrorFor(x => x.Documents);
+    }
+
+    [Fact]
+    public void Club_DocumentThatIsNotPdfOrImage_Fails()
+    {
+        var dto = ValidClub();
+        // An HTML page renamed to .pdf: the name doesn't matter, the bytes do
+        dto.Documents = [new RegisterDocumentDto { FileName = "ovlastenje.pdf", Data = "<html><script>alert(1)</script>"u8.ToArray() }];
+        _validator.TestValidate(dto).ShouldHaveAnyValidationError();
+    }
+
+    [Fact]
+    public void Club_DocumentOverSizeLimit_Fails()
+    {
+        var dto = ValidClub();
+        var big = new byte[ClubDocumentRules.MaxBytes + 1];
+        Pdf.CopyTo(big, 0);
+        dto.Documents = [new RegisterDocumentDto { FileName = "velik.pdf", Data = big }];
+        _validator.TestValidate(dto).ShouldHaveAnyValidationError();
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("https://semafor.hns.family/igraci/12345/ivan-horvat/")]
+    public void Player_HnsLink_EmptyOrSemafor_Passes(string? url)
+    {
+        var dto = ValidPlayer();
+        dto.HnsProfileUrl = url;
+        _validator.TestValidate(dto).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Theory]
+    [InlineData("http://semafor.hns.family/igraci/12345/")]        // not https
+    [InlineData("https://semafor.hns.family.evil.com/igraci/1/")]  // other site
+    [InlineData("https://evil.com/?semafor.hns.family")]
+    [InlineData("javascript:alert(1)")]
+    [InlineData("https://semafor.hns.family/")]                    // home page, not a profile
+    [InlineData("nije link")]
+    public void Player_HnsLink_Other_Fails(string url)
+    {
+        var dto = ValidPlayer();
+        dto.HnsProfileUrl = url;
+        _validator.TestValidate(dto).ShouldHaveValidationErrorFor(x => x.HnsProfileUrl);
+    }
 
     [Fact]
     public void ValidPlayer_PassesValidation()

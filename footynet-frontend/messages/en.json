@@ -127,7 +127,19 @@
     "passwordInvalid": "The password doesn't meet all the requirements below.",
     "passwordMismatch": "Passwords do not match",
     "acceptTerms": "I have read and accept the <terms>Terms of Use</terms> and the <privacy>Privacy Policy</privacy>. I am at least 16 years old.",
-    "dateOfBirth": "Date of birth"
+    "dateOfBirth": "Date of birth",
+    "documentsTitle": "Proof that you represent the club",
+    "documentsHint": "Attach proof that you are an official of the club or have permission from its president, sporting director or coach. A photo of a signed authorisation is enough, from your gallery or taken with your phone. Only the administrator sees it, when approving the club. A photo or a PDF, at most {max} files.",
+    "documentsAdd": "Attach a photo or PDF",
+    "documentsRemove": "Remove {name}",
+    "documentsRequired": "Attach at least one document showing that you may register the club.",
+    "documentsTooLarge": "The PDF {name} is larger than 4 MB.",
+    "documentsBadType": "The file {name} is not a photo or a PDF.",
+    "documentsTooMany": "You can attach at most {max} files.",
+    "documentsTakePhoto": "Take a photo",
+    "documentsFromGallery": "From gallery or files",
+    "documentsProcessing": "Preparing the photo…",
+    "documentsUnreadableImage": "The photo {name} could not be read. Try another photo or take it again."
   },
   "pendingApproval": {
     "subtitle": "Club Account Status",
@@ -322,7 +334,10 @@
     "reject": "Reject",
     "loadFailed": "Failed to load pending clubs.",
     "approveFailed": "Failed to approve club.",
-    "rejectFailed": "Failed to reject club."
+    "rejectFailed": "Failed to reject club.",
+    "documents": "Documents",
+    "noDocuments": "No attachments",
+    "openDocumentFailed": "The document could not be opened."
   },
   "adminUsers": {
     "title": "User Management",
@@ -406,7 +421,8 @@
     "about": "About",
     "career": "Career",
     "noCareer": "No clubs listed yet.",
-    "present": "present"
+    "present": "present",
+    "hnsProfile": "HNS Semafor profile"
   },
   "checkEmail": {
     "title": "Check your inbox",
@@ -790,5 +806,11 @@
     "deactivate": "Deactivate user",
     "loadFailed": "Loading reports failed",
     "actionFailed": "The action failed"
+  },
+  "hns": {
+    "label": "HNS Semafor profile (optional)",
+    "hint": "Find your profile on HNS Semafor and paste its link here, so clubs can easily check your appearances.",
+    "open": "Open HNS Semafor",
+    "invalid": "The link must lead to your profile on semafor.hns.family"
   }
 }

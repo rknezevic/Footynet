@@ -369,4 +369,25 @@
   <data name="Auth.SessionExpired" xml:space="preserve">
     <value>Your session has expired. Please sign in again.</value>
   </data>
+  <data name="ClubDocument.Required" xml:space="preserve">
+    <value>Attach at least one document showing that you may register the club.</value>
+  </data>
+  <data name="ClubDocument.TooMany" xml:space="preserve">
+    <value>You can attach at most 3 documents.</value>
+  </data>
+  <data name="ClubDocument.Empty" xml:space="preserve">
+    <value>One of the attached files is empty.</value>
+  </data>
+  <data name="ClubDocument.TooLarge" xml:space="preserve">
+    <value>Each document can be at most 4 MB.</value>
+  </data>
+  <data name="ClubDocument.InvalidType" xml:space="preserve">
+    <value>Documents must be PDF, JPG, PNG or WebP files.</value>
+  </data>
+  <data name="ClubDocument.NotFound" xml:space="preserve">
+    <value>Document not found.</value>
+  </data>
+  <data name="Validation.InvalidHnsProfileUrl" xml:space="preserve">
+    <value>Enter a link to your profile on HNS Semafor (https://semafor.hns.family/...).</value>
+  </data>
 </root>

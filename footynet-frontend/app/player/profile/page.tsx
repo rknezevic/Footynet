@@ -22,6 +22,7 @@ import CityAutocomplete from '@/components/CityAutocomplete';
 import Loading from '@/components/Loading';
 import PlayerProfileDetails from '@/components/PlayerProfileDetails';
 import PlayerExtrasFields, { PlayerExtras } from '@/components/PlayerExtrasFields';
+import HnsProfileField from '@/components/HnsProfileField';
 import PhotoUploader from '@/components/PhotoUploader';
 import NotificationSettingsCard from '@/components/NotificationSettingsCard';
 import DeactivateAccountCard from '@/components/DeactivateAccountCard';
@@ -38,6 +39,7 @@ export default function PlayerProfilePage() {
   const [description, setDescription] = useState('');
   const [preferredFootType, setPreferredFootType] = useState<PreferredFootType>(PreferredFootType.Right);
   const [extras, setExtras] = useState<PlayerExtras | null>(null);
+  const [hnsProfileUrl, setHnsProfileUrl] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const t = useTranslations('playerProfile');
@@ -54,6 +56,7 @@ export default function PlayerProfilePage() {
     setFirstName(data.firstName);
     setLastName(data.lastName);
     setDateOfBirth(data.dateOfBirth ?? '');
+    setHnsProfileUrl(data.hnsProfileUrl ?? '');
     setCity(data.city);
     setCounty(data.county);
     setDescription(data.description);
@@ -71,6 +74,7 @@ export default function PlayerProfilePage() {
         firstName, lastName, city, county, description,
         dateOfBirth: dateOfBirth || null,
         prefeeredFootType: preferredFootType,
+        hnsProfileUrl: hnsProfileUrl.trim(),
         ...extras,
         career: extras.career.filter(c => c.clubName.trim() !== ''),
       });
@@ -125,6 +129,7 @@ export default function PlayerProfilePage() {
                 <CityAutocomplete value={city} county={county} onSelect={(c, co) => { setCity(c); setCounty(co); }} />
               </div>
               <FormTextarea label={t('description')} value={description} onChange={(e) => setDescription(e.target.value)} rows={4} />
+              <HnsProfileField value={hnsProfileUrl} onChange={setHnsProfileUrl} />
             </div>
           </Card>
           <Card title={t('footballInfo')}>

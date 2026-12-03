@@ -25,6 +25,7 @@ public class PlayerProfileDto
     public AvailabilityStatus Availability { get; set; }
     public List<CareerEntryDto> Career { get; set; } = [];
     public string? PhotoUrl { get; set; }
+    public string? HnsProfileUrl { get; set; }
 
     public static PlayerProfileDto From(Player player) => new()
     {
@@ -40,6 +41,7 @@ public class PlayerProfileDto
         County = player.CountyName,
         Positions = player.Positions.OrderBy(p => p.SortOrder).Select(p => p.Position).ToList(),
         Availability = player.Availability,
+        HnsProfileUrl = player.HnsProfileUrl,
         Career = player.CareerEntries
             .OrderBy(c => c.SortOrder)
             .Select(c => new CareerEntryDto { ClubName = c.ClubName, FromYear = c.FromYear, ToYear = c.ToYear })
@@ -67,6 +69,8 @@ public class UpdatePlayerProfileDto
     // Replaces all positions, in the given order (first = main position)
     public List<PositionType> Positions { get; set; } = [];
     public AvailabilityStatus Availability { get; set; }
+    // Null keeps the stored link (older app versions don't send it), an empty string removes it
+    public string? HnsProfileUrl { get; set; }
     // Replaces the whole career list, in the given order
     public List<CareerEntryDto> Career { get; set; } = [];
 }

@@ -20,6 +20,9 @@ import CityAutocomplete from '@/components/CityAutocomplete';
 import PasswordFields from '@/components/PasswordFields';
 import { isPasswordValid } from '@/lib/password';
 import { birthDateLimits } from '@/lib/birthDate';
+import HnsProfileField from '@/components/HnsProfileField';
+import ClubDocumentsPicker from '@/components/ClubDocumentsPicker';
+import { toRegisterDocument } from '@/lib/clubDocuments';
 
 export default function RegisterPage() {
   const t = useTranslations('register');
@@ -45,11 +48,13 @@ export default function RegisterPage() {
   const [lastName, setLastName] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [preferredFootType, setPreferredFootType] = useState<PreferredFootType>(PreferredFootType.Right);
+  const [hnsProfileUrl, setHnsProfileUrl] = useState('');
 
   // Club fields
   const [name, setName] = useState('');
   const [leagueId, setLeagueId] = useState('');
   const [leagues, setLeagues] = useState<League[]>([]);
+  const [documents, setDocuments] = useState<File[]>([]);
 
   useEffect(() => {
     // Without the API the league list just stays empty; the form shows the error when it is submitted
@@ -84,14 +89,15 @@ export default function RegisterPage() {
   const handleFinalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    if (role === RoleType.Club && documents.length === 0) { setError(t('documentsRequired')); return; }
     setSubmitting(true);
     try {
       const registerData = {
         email, password, confirmPassword, role: role!, acceptTerms,
         city, county, description,
         ...(role === RoleType.Player
-          ? { firstName, lastName, dateOfBirth, prefeeredFootType: preferredFootType }
-          : { name, leagueId })
+          ? { firstName, lastName, dateOfBirth, prefeeredFootType: preferredFootType, hnsProfileUrl: hnsProfileUrl.trim() || undefined }
+          : { name, leagueId, documents: await Promise.all(documents.map(toRegisterDocument)) })
       };
       await authService.register(registerData);
       // The account is usable only after the email is confirmed; the link in the email signs the
@@ -179,6 +185,7 @@ export default function RegisterPage() {
                 <CityAutocomplete value={city} county={county} onSelect={(c, co) => { setCity(c); setCounty(co); }} />
               </div>
               <FormTextarea label={t('description')} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t('playerDescriptionPlaceholder')} rows={3} />
+              <HnsProfileField value={hnsProfileUrl} onChange={setHnsProfileUrl} />
             </>
           ) : (
             <>
@@ -192,6 +199,7 @@ export default function RegisterPage() {
                 <LeagueOptions leagues={leagues} />
               </FormSelect>
               <FormTextarea label={t('description')} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t('clubDescriptionPlaceholder')} rows={3} />
+              <ClubDocumentsPicker files={documents} onChange={setDocuments} />
             </>
           )}
           <label className="flex items-start gap-3 rounded-xl border border-ink-200 bg-ink-50/60 p-4 text-sm text-ink-700">

@@ -53,6 +53,8 @@ public class RegisterDtoValidator : AbstractValidator<RegisterDto>
 
             RuleFor(x => x.City)
                 .NotEmpty().WithMessage(AppMessages.Validation.CityRequired);
+
+            RuleFor(x => x.HnsProfileUrl).HnsProfileUrl();
         });
 
         When(x => x.Role == RoleType.Club, () =>
@@ -64,6 +66,18 @@ public class RegisterDtoValidator : AbstractValidator<RegisterDto>
             RuleFor(x => x.LeagueId)
                 .NotNull().WithMessage(AppMessages.Validation.LeagueRequired)
                 .NotEqual(Guid.Empty).WithMessage(AppMessages.Validation.LeagueRequired);
+
+            RuleFor(x => x.Documents)
+                .Must(d => d is { Count: > 0 }).WithMessage(AppMessages.ClubDocument.Required)
+                .Must(d => d == null || d.Count <= ClubDocumentRules.MaxFiles).WithMessage(AppMessages.ClubDocument.TooMany);
+
+            RuleForEach(x => x.Documents).ChildRules(file =>
+            {
+                file.RuleFor(f => f.Data)
+                    .Must(d => d is { Length: > 0 }).WithMessage(AppMessages.ClubDocument.Empty)
+                    .Must(d => d == null || d.Length <= ClubDocumentRules.MaxBytes).WithMessage(AppMessages.ClubDocument.TooLarge)
+                    .Must(d => d is not { Length: > 0 } || ClubDocumentRules.DetectType(d) != null).WithMessage(AppMessages.ClubDocument.InvalidType);
+            });
         });
     }
 }
@@ -90,6 +104,14 @@ public class ResetPasswordDtoValidator : AbstractValidator<ResetPasswordDto>
         RuleFor(x => x.ConfirmPassword)
             .Equal(x => x.Password).WithMessage(AppMessages.Validation.PasswordsDoNotMatch);
     }
+}
+
+public static class HnsLinkRules
+{
+    // Optional; when given, it must be a page on HNS Semafor
+    public static IRuleBuilderOptions<T, string?> HnsProfileUrl<T>(this IRuleBuilder<T, string?> rule) => rule
+        .Must(url => string.IsNullOrWhiteSpace(url) || HnsSemafor.IsProfileUrl(url))
+        .WithMessage(AppMessages.Validation.InvalidHnsProfileUrl);
 }
 
 public static class PasswordRules

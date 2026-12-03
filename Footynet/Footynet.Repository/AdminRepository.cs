@@ -50,7 +50,12 @@ public class AdminRepository : IAdminRepository
                 Name = c.Name,
                 Email = c.Email,
                 City = c.City,
-                LeagueName = c.League != null ? c.League.Name : ""
+                LeagueName = c.League != null ? c.League.Name : "",
+                // Only the file details: the bytes are loaded one file at a time, when the admin opens it
+                Documents = c.Documents
+                    .OrderBy(d => d.UploadedAt)
+                    .Select(d => new ClubDocumentInfoDto { Id = d.Id, FileName = d.FileName, ContentType = d.ContentType, SizeBytes = d.SizeBytes })
+                    .ToList()
             })
             .ToListAsync();
 
@@ -62,6 +67,12 @@ public class AdminRepository : IAdminRepository
         return await _context.Users.OfType<Club>()
             .IgnoreQueryFilters()
             .FirstOrDefaultAsync(c => c.Id == clubId);
+    }
+
+    public async Task<ClubDocument?> GetClubDocumentAsync(Guid clubId, Guid documentId)
+    {
+        return await _context.ClubDocuments.AsNoTracking()
+            .FirstOrDefaultAsync(d => d.Id == documentId && d.ClubId == clubId);
     }
 
     public async Task UpdateClubAsync(Club club)

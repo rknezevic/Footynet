@@ -72,4 +72,18 @@ public class PlayerServiceTests
 
         Assert.Equal(AppMessages.JobAd.NotOpen, ex.Message);
     }
+
+    [Theory]
+    [InlineData(null, "https://semafor.hns.family/igraci/1/stari/")]   // older app versions don't send it: kept
+    [InlineData("", null)]                                             // emptied by the player: removed
+    [InlineData(" https://semafor.hns.family/igraci/2/novi/ ", "https://semafor.hns.family/igraci/2/novi/")]
+    public async Task UpdateProfile_HnsLink(string? sent, string? expected)
+    {
+        var player = new Player { Id = _playerId, HnsProfileUrl = "https://semafor.hns.family/igraci/1/stari/" };
+        _playerRepository.Setup(r => r.GetByIdAsync(_playerId)).ReturnsAsync(player);
+
+        await _service.UpdatePlayerProfileAsync(_playerId, new UpdatePlayerProfileDto { FirstName = "Ivan", LastName = "Horvat", City = "Split", HnsProfileUrl = sent });
+
+        Assert.Equal(expected, player.HnsProfileUrl);
+    }
 }

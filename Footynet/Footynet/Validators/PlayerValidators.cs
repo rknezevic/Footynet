@@ -38,6 +38,8 @@ public class UpdatePlayerProfileDtoValidator : AbstractValidator<UpdatePlayerPro
         RuleFor(x => x.Availability)
             .IsInEnum().WithMessage(AppMessages.Validation.InvalidAvailability);
 
+        RuleFor(x => x.HnsProfileUrl).HnsProfileUrl();
+
         RuleFor(x => x.Career)
             .Must(c => c.Count <= 20).WithMessage(AppMessages.Validation.TooManyClubs);
 

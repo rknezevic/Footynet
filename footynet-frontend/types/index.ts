@@ -70,8 +70,18 @@ export interface RegisterDto {
   city?: string;
   county?: string;
   prefeeredFootType?: PreferredFootType;
+  // Optional link to the player's HNS Semafor profile
+  hnsProfileUrl?: string;
   name?: string;
   leagueId?: string;
+  // Clubs: proof that the person may register the club (1 to 3 files)
+  documents?: RegisterDocumentDto[];
+}
+
+export interface RegisterDocumentDto {
+  fileName: string;
+  // File content as base64 (without the "data:...;base64," prefix)
+  data: string;
 }
 
 export interface ResetPasswordDto {
@@ -108,6 +118,7 @@ export interface PlayerProfileDto {
   availability: AvailabilityStatus;
   career: CareerEntry[];
   photoUrl?: string | null;
+  hnsProfileUrl?: string | null;
 }
 
 export interface UpdatePlayerProfileDto {
@@ -122,6 +133,8 @@ export interface UpdatePlayerProfileDto {
   positions: PositionType[];
   availability: AvailabilityStatus;
   career: CareerEntry[];
+  // Left out (or null) keeps the stored link, "" removes it
+  hnsProfileUrl?: string | null;
 }
 
 export interface ClubProfileDto {
@@ -262,6 +275,14 @@ export interface PendingClubDto {
   email: string;
   city: string;
   leagueName: string;
+  documents: ClubDocumentInfoDto[];
+}
+
+export interface ClubDocumentInfoDto {
+  id: string;
+  fileName: string;
+  contentType: string;
+  sizeBytes: number;
 }
 
 export interface AdminUserDto {

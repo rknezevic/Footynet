@@ -30,6 +30,12 @@ public class AdminService : IAdminService
         return await _adminRepository.GetDashboardStatsAsync();
     }
 
+    public async Task<ClubDocument> GetClubDocumentAsync(Guid clubId, Guid documentId)
+    {
+        return await _adminRepository.GetClubDocumentAsync(clubId, documentId)
+            ?? throw new KeyNotFoundException(AppMessages.ClubDocument.NotFound);
+    }
+
     public async Task<PaginatedResult<PendingClubDto>> GetPendingClubsAsync(int page, int pageSize)
     {
         var (items, totalCount) = await _adminRepository.GetPendingClubsAsync(page, pageSize);

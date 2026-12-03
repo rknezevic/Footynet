@@ -92,6 +92,8 @@ public class PlayerService : IPlayerService
         foreach (var (position, index) in dto.Positions.Select((p, i) => (p, i)))
             player.Positions.Add(new PlayerPosition { Position = position, SortOrder = index });
         player.Availability = dto.Availability;
+        if (dto.HnsProfileUrl != null)
+            player.HnsProfileUrl = dto.HnsProfileUrl.Trim() is { Length: > 0 } url ? url : null;
 
         // The career list is replaced as a whole; removed entries are deleted by EF (orphan removal)
         player.CareerEntries.Clear();

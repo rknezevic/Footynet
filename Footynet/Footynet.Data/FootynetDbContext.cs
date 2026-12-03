@@ -21,6 +21,7 @@ public class FootynetDbContext : DbContext
     public DbSet<PlayerPosition> PlayerPositions { get; set; }
     public DbSet<Report> Reports { get; set; }
     public DbSet<RefreshToken> RefreshTokens { get; set; }
+    public DbSet<ClubDocument> ClubDocuments { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -53,6 +54,15 @@ public class FootynetDbContext : DbContext
         modelBuilder.Entity<Club>(e =>
         {
             e.Property(c => c.CountyName).HasColumnName("County");
+        });
+        modelBuilder.Entity<Player>().Property(p => p.HnsProfileUrl).HasMaxLength(HnsSemafor.MaxUrlLength);
+
+        modelBuilder.Entity<ClubDocument>(e =>
+        {
+            e.Property(d => d.FileName).HasMaxLength(ClubDocumentRules.MaxFileNameLength);
+            e.Property(d => d.ContentType).HasMaxLength(32);
+            e.HasOne<Club>().WithMany(c => c.Documents).HasForeignKey(d => d.ClubId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(d => d.ClubId);
         });
 
         modelBuilder.Entity<League>()

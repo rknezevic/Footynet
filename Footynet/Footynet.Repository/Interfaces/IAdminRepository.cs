@@ -8,6 +8,7 @@ public interface IAdminRepository
     Task<AdminDashboardDto> GetDashboardStatsAsync();
     Task<(IEnumerable<PendingClubDto> Items, int TotalCount)> GetPendingClubsAsync(int page, int pageSize);
     Task<Club?> GetClubByIdAsync(Guid clubId);
+    Task<ClubDocument?> GetClubDocumentAsync(Guid clubId, Guid documentId);
     Task UpdateClubAsync(Club club);
     Task<(IEnumerable<AdminUserDto> Items, int TotalCount)> GetUsersAsync(string? search, RoleType? role, int page, int pageSize);
     Task<User?> GetUserByIdAsync(Guid userId);

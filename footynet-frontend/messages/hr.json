@@ -127,7 +127,19 @@
     "passwordInvalid": "Lozinka ne ispunjava sve uvjete navedene ispod.",
     "passwordMismatch": "Lozinke se ne podudaraju",
     "acceptTerms": "Pročitao/la sam i prihvaćam <terms>Uvjete korištenja</terms> i <privacy>Pravila privatnosti</privacy>. Imam najmanje 16 godina.",
-    "dateOfBirth": "Datum rođenja"
+    "dateOfBirth": "Datum rođenja",
+    "documentsTitle": "Dokaz da zastupate klub",
+    "documentsHint": "Priložite dokaz da ste službena osoba kluba ili da imate dozvolu predsjednika, sportskog direktora ili trenera. Dovoljna je i fotografija potpisane ovlasti, iz galerije ili uslikana mobitelom. Vidi je samo administrator pri odobravanju kluba. Fotografija ili PDF, najviše {max} datoteke.",
+    "documentsAdd": "Priloži fotografiju ili PDF",
+    "documentsRemove": "Ukloni {name}",
+    "documentsRequired": "Priložite barem jedan dokument kojim dokazujete da smijete registrirati klub.",
+    "documentsTooLarge": "PDF {name} je veći od 4 MB.",
+    "documentsBadType": "Datoteka {name} nije fotografija ni PDF.",
+    "documentsTooMany": "Možete priložiti najviše {max} datoteke.",
+    "documentsTakePhoto": "Uslikaj dokument",
+    "documentsFromGallery": "Iz galerije ili datoteka",
+    "documentsProcessing": "Pripremam fotografiju…",
+    "documentsUnreadableImage": "Fotografiju {name} nije moguće pročitati. Pokušajte s drugom fotografijom ili je uslikajte ponovno."
   },
   "pendingApproval": {
     "subtitle": "Status računa kluba",
@@ -322,7 +334,10 @@
     "reject": "Odbij",
     "loadFailed": "Učitavanje klubova na čekanju nije uspjelo.",
     "approveFailed": "Odobravanje kluba nije uspjelo.",
-    "rejectFailed": "Odbijanje kluba nije uspjelo."
+    "rejectFailed": "Odbijanje kluba nije uspjelo.",
+    "documents": "Dokumenti",
+    "noDocuments": "Nema priloga",
+    "openDocumentFailed": "Dokument se ne može otvoriti."
   },
   "adminUsers": {
     "title": "Upravljanje korisnicima",
@@ -406,7 +421,8 @@
     "about": "O igraču",
     "career": "Karijera",
     "noCareer": "Još nema navedenih klubova.",
-    "present": "danas"
+    "present": "danas",
+    "hnsProfile": "Profil na HNS Semaforu"
   },
   "checkEmail": {
     "title": "Provjerite svoj email",
@@ -790,5 +806,11 @@
     "deactivate": "Deaktiviraj korisnika",
     "loadFailed": "Učitavanje prijava nije uspjelo",
     "actionFailed": "Radnja nije uspjela"
+  },
+  "hns": {
+    "label": "Profil na HNS Semaforu (neobavezno)",
+    "hint": "Pronađite svoj profil na HNS Semaforu i kopirajte poveznicu ovdje. Klubovi će tako lakše provjeriti vaše nastupe.",
+    "open": "Otvori HNS Semafor",
+    "invalid": "Poveznica mora voditi na vaš profil na semafor.hns.family"
   }
 }

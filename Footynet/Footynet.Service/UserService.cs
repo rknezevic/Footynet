@@ -57,7 +57,8 @@ public class UserService : IUserService
                 Description = dto.Description ?? string.Empty,
                 City = dto.City ?? string.Empty,
                 CountyName = dto.County ?? string.Empty,
-                PrefeeredFootType = dto.PrefeeredFootType ?? PrefeeredFootType.Right
+                PrefeeredFootType = dto.PrefeeredFootType ?? PrefeeredFootType.Right,
+                HnsProfileUrl = string.IsNullOrWhiteSpace(dto.HnsProfileUrl) ? null : dto.HnsProfileUrl.Trim()
             },
             RoleType.Club => new Club
             {
@@ -69,7 +70,8 @@ public class UserService : IUserService
                 City = dto.City ?? string.Empty,
                 CountyName = dto.County ?? string.Empty,
                 LeagueId = dto.LeagueId ?? Guid.Empty,
-                IsApproved = false
+                IsApproved = false,
+                Documents = (dto.Documents ?? []).Select(ToClubDocument).ToList()
             },
             RoleType.Admin => throw new InvalidOperationException(AppMessages.Auth.AdminRegistrationNotAllowed),
             _ => throw new ArgumentException(AppMessages.Auth.InvalidRole)
@@ -287,6 +289,21 @@ public class UserService : IUserService
     }
 
     // Generates a new random token, stores only its hash on the user and returns the raw token for the link
+    // The validator has already checked count, size and type
+    private static ClubDocument ToClubDocument(RegisterDocumentDto file)
+    {
+        var contentType = ClubDocumentRules.DetectType(file.Data) ?? throw new ArgumentException(AppMessages.ClubDocument.InvalidType);
+        return new ClubDocument
+        {
+            Id = Guid.NewGuid(),
+            FileName = ClubDocumentRules.CleanFileName(file.FileName, contentType),
+            ContentType = contentType,
+            SizeBytes = file.Data.Length,
+            Data = file.Data,
+            UploadedAt = DateTime.UtcNow
+        };
+    }
+
     private static string IssueConfirmationToken(User user)
     {
         var token = NewToken();

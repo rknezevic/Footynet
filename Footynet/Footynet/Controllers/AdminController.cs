@@ -39,6 +39,16 @@ public class AdminController : ControllerBase
         return Ok(result);
     }
 
+    // A file the club attached at registration. Always sent as a download, never shown as a page of
+    // this site; the type comes from the file's own bytes (PDF or image), checked at upload
+    [HttpGet("clubs/{clubId:guid}/documents/{documentId:guid}")]
+    public async Task<IActionResult> GetClubDocument(Guid clubId, Guid documentId)
+    {
+        var document = await _adminService.GetClubDocumentAsync(clubId, documentId);
+        Response.Headers.CacheControl = "private, no-store";
+        return File(document.Data, document.ContentType, document.FileName);
+    }
+
     [HttpPut("clubs/{id}/approve")]
     public async Task<IActionResult> ApproveClub(Guid id)
     {

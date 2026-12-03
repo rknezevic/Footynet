@@ -22,6 +22,42 @@ namespace Footynet.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Footynet.Models.ClubDocument", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClubId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<byte[]>("Data")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<int>("SizeBytes")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClubId");
+
+                    b.ToTable("ClubDocuments");
+                });
+
             modelBuilder.Entity("Footynet.Models.County", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1162,6 +1198,10 @@ namespace Footynet.Data.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("HnsProfileUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasColumnType("text");
@@ -1170,6 +1210,15 @@ namespace Footynet.Data.Migrations
                         .HasColumnType("integer");
 
                     b.HasDiscriminator().HasValue("Player");
+                });
+
+            modelBuilder.Entity("Footynet.Models.ClubDocument", b =>
+                {
+                    b.HasOne("Footynet.Models.Club", null)
+                        .WithMany("Documents")
+                        .HasForeignKey("ClubId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Footynet.Models.JobAd", b =>
@@ -1315,6 +1364,8 @@ namespace Footynet.Data.Migrations
 
             modelBuilder.Entity("Footynet.Models.Club", b =>
                 {
+                    b.Navigation("Documents");
+
                     b.Navigation("JobAds");
                 });
 

@@ -1,9 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Footprints, History, MapPin, Shirt } from 'lucide-react';
+import { ExternalLink, Footprints, History, MapPin, Shirt } from 'lucide-react';
 import { useEnumLabels } from '@/i18n/useEnumLabels';
 import { PlayerProfileDto, PreferredFootType } from '@/types';
+import { isHnsProfileUrl } from '@/lib/hns';
 
 // Read-only player details, shared by the player's own profile and the club's applicant view
 export default function PlayerProfileDetails({ profile }: { profile: PlayerProfileDto }) {
@@ -30,6 +31,17 @@ export default function PlayerProfileDetails({ profile }: { profile: PlayerProfi
           </div>
         ))}
       </dl>
+
+      {isHnsProfileUrl(profile.hnsProfileUrl) && (
+        <a
+          href={profile.hnsProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          className="inline-flex items-center gap-1.5 rounded-full border border-pitch-200 bg-pitch-50 px-3 py-1.5 text-sm font-semibold text-pitch-800 hover:bg-pitch-100"
+        >
+          {t('hnsProfile')}<ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      )}
 
       {profile.description && (
         <div>

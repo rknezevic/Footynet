@@ -73,6 +73,16 @@ public static class AppMessages
         public const string ApplicationAccepted = "Messaging.ApplicationAccepted";
     }
 
+    public static class ClubDocument
+    {
+        public const string Required = "ClubDocument.Required";
+        public const string TooMany = "ClubDocument.TooMany";
+        public const string Empty = "ClubDocument.Empty";
+        public const string TooLarge = "ClubDocument.TooLarge";
+        public const string InvalidType = "ClubDocument.InvalidType";
+        public const string NotFound = "ClubDocument.NotFound";
+    }
+
     public static class Photo
     {
         public const string Missing = "Photo.Missing";
@@ -92,6 +102,7 @@ public static class AppMessages
     public static class Validation
     {
         public const string EmailRequired = "Validation.EmailRequired";
+        public const string InvalidHnsProfileUrl = "Validation.InvalidHnsProfileUrl";
         public const string InvalidEmail = "Validation.InvalidEmail";
         public const string PasswordRequired = "Validation.PasswordRequired";
         public const string PasswordTooShort = "Validation.PasswordTooShort";

@@ -16,6 +16,15 @@ public class PendingClubDto
     public string Email { get; set; } = string.Empty;
     public string City { get; set; } = string.Empty;
     public string LeagueName { get; set; } = string.Empty;
+    public List<ClubDocumentInfoDto> Documents { get; set; } = [];
+}
+
+public class ClubDocumentInfoDto
+{
+    public Guid Id { get; set; }
+    public string FileName { get; set; } = string.Empty;
+    public string ContentType { get; set; } = string.Empty;
+    public int SizeBytes { get; set; }
 }
 
 public class AdminUserDto

@@ -82,6 +82,28 @@ public class UserServiceTests
     }
 
     [Fact]
+    public async Task Register_Club_StoresDocumentsWithDetectedTypeAndCleanName()
+    {
+        var png = new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3 };
+        await _service.RegisterAsync(new RegisterDto
+        {
+            Email = "klub@example.com",
+            Password = "Lozinka123",
+            Role = RoleType.Club,
+            Name = "NK Primjer",
+            LeagueId = Guid.NewGuid(),
+            Documents = [new RegisterDocumentDto { FileName = @"C:\Users\x\..\ovlaštenje<1>.pdf", Data = png }]
+        });
+
+        var created = Assert.IsType<Club>(_userRepository.Invocations
+            .Single(i => i.Method.Name == nameof(IUserRepository.CreateAsync)).Arguments[0]);
+        var document = Assert.Single(created.Documents);
+        Assert.Equal("image/png", document.ContentType);
+        Assert.Equal("ovlaštenje1.png", document.FileName);
+        Assert.Equal(png.Length, document.SizeBytes);
+    }
+
+    [Fact]
     public async Task Register_RequiresConfirmation_AndSendsEmailWithLink()
     {
         var result = await _service.RegisterAsync(new RegisterDto { Email = "igrac@example.com", Password = "Lozinka123", Role = RoleType.Player, FirstName = "Ivan" });
