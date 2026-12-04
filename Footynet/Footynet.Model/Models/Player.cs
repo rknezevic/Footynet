@@ -11,6 +11,8 @@ public class Player : User
     public int Age { get; set; }
     public string City { get; set; } = string.Empty;
     public string CountyName { get; set; } = string.Empty;
+    // ISO 3166-1 alpha-2 code (see Countries); empty for players who registered before it existed
+    public string? Nationality { get; set; }
     public PrefeeredFootType PrefeeredFootType { get; set; }
     public AvailabilityStatus Availability { get; set; } = AvailabilityStatus.LookingForClub;
     // Link to the player's page on HNS Semafor (optional, see HnsSemafor)

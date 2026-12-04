@@ -71,7 +71,7 @@ export default function AdminDashboard() {
 
       {error && <div className="mb-6"><ErrorMessage message={error} /></div>}
 
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {statCards.map(stat => (
           <Card key={stat.label} hover className="flex items-center gap-4">
             <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${stat.tone}`}><stat.icon className="h-6 w-6" /></div>

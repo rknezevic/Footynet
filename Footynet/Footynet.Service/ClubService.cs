@@ -27,8 +27,12 @@ public class ClubService : IClubService
     public async Task<PaginatedResult<ClubApplicationDto>> GetJobApplicationsAsync(Guid clubId, Guid jobAdId, StatusType? status = null, bool orderByDateDesc = true, int page = 1, int pageSize = 10)
     {
         // Filtering by clubId means a club only ever sees applications to its own job ads
-        var items = await _applicationRepository.GetApplicationsByJobAdAsync(jobAdId, status, orderByDateDesc, page, pageSize, clubId);
-        var totalCount = await _applicationRepository.GetApplicationsCountAsync(jobAdId, status, clubId);
+        var items = (await _applicationRepository.GetApplicationsByJobAdAsync(jobAdId, status, orderByDateDesc, page, pageSize, clubId)).ToList();
+        var totalCount = await _applicationRepository.GetApplicationsCountAsync(jobAdId, status, clubId, includeUnseenWithdrawn: true);
+
+        // A withdrawn application is shown to the club once ("Prijava povučena") and then drops out of the list
+        await _applicationRepository.MarkWithdrawalsSeenAsync(
+            items.Where(a => a.Status == StatusType.Cancelled && a.WithdrawalSeenAt == null).Select(a => a.Id));
         return new PaginatedResult<ClubApplicationDto>
         {
             Items = items.Select(a => new ClubApplicationDto

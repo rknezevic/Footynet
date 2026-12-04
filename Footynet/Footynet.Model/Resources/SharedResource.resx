@@ -390,4 +390,7 @@
   <data name="Validation.InvalidHnsProfileUrl" xml:space="preserve">
     <value>Enter a link to your profile on HNS Semafor (https://semafor.hns.family/...).</value>
   </data>
+  <data name="Validation.InvalidNationality" xml:space="preserve">
+    <value>Choose a nationality from the list.</value>
+  </data>
 </root>

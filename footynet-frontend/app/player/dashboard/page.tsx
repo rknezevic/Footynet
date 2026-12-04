@@ -14,6 +14,7 @@ import PageShell from '@/components/PageShell';
 import PageHeader from '@/components/PageHeader';
 import Card from '@/components/Card';
 import Avatar from '@/components/Avatar';
+import PositionPitch from '@/components/PositionPitch';
 import Badge from '@/components/Badge';
 import AvailabilityBadge from '@/components/AvailabilityBadge';
 import EmptyState from '@/components/EmptyState';
@@ -57,7 +58,7 @@ export default function PlayerDashboard() {
         subtitle={t('subtitle')}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card
           title={t('profile')}
           action={<Link href="/player/profile" className="inline-flex items-center gap-1 text-sm font-medium text-pitch-700 hover:text-pitch-800"><Pencil className="h-3.5 w-3.5" />{t('edit')}</Link>}
@@ -82,7 +83,10 @@ export default function PlayerDashboard() {
             </div>
           </dl>
           {positions.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">{positions.map(p => <Badge key={p} tone="green">{p}</Badge>)}</div>
+            <>
+              <div className="mt-4 flex flex-wrap gap-2">{positions.map(p => <Badge key={p} tone="green">{p}</Badge>)}</div>
+              <PositionPitch positions={profile.positions} orientation="horizontal" size="full" legend className="mt-4" />
+            </>
           )}
         </Card>
 
@@ -102,8 +106,10 @@ export default function PlayerDashboard() {
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold text-ink-900 group-hover:text-pitch-700">{job.title}</p>
                       <p className="truncate text-sm text-ink-500">{job.clubName} · {job.leagueName}</p>
+                      {/* Phones: under the title, so the title keeps the full width */}
+                      <span className="mt-1.5 inline-block sm:hidden"><Badge tone="green">{labels.position(job.requiredPositionName)}</Badge></span>
                     </div>
-                    <Badge tone="green">{labels.position(job.requiredPositionName)}</Badge>
+                    <span className="hidden shrink-0 sm:block"><Badge tone="green">{labels.position(job.requiredPositionName)}</Badge></span>
                     <ArrowRight className="h-4 w-4 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-pitch-600" />
                   </Link>
                 </li>

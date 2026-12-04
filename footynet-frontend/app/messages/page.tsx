@@ -157,7 +157,7 @@ function MessagesView() {
           conversations scroll inside the message list instead of stretching the layout and
           pushing the input out of view (grid/flex children default to min-height: auto).
           On mobile the navbar has a second row of links, hence the larger offset. */}
-      <div className="grid h-[calc(100dvh-18rem)] min-h-[28rem] md:h-[calc(100dvh-15rem)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-ink-200/70 bg-white shadow-card md:grid-cols-[20rem_1fr]">
+      <div className="grid grid-cols-1 h-[calc(100dvh-18rem)] min-h-[28rem] md:h-[calc(100dvh-15rem)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-ink-200/70 bg-white shadow-card md:grid-cols-[20rem_1fr]">
         {/* Conversation list (hidden on mobile while a conversation is open) */}
         <aside className={`min-h-0 flex-col border-r border-ink-100 ${selected ? 'hidden md:flex' : 'flex'}`}>
           <h2 className="eyebrow border-b border-ink-100 px-5 py-4">{t('inbox')}</h2>

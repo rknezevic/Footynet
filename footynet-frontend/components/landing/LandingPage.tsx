@@ -10,12 +10,13 @@ import {
 } from 'lucide-react';
 import Logo from '@/components/Logo';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import PositionPitch from '@/components/PositionPitch';
 import Avatar from '@/components/Avatar';
 import AvailabilityBadge from '@/components/AvailabilityBadge';
 import { NAV_CONFIG } from '@/components/UnifiedNavBar';
 import { useAuth } from '@/contexts/AuthContext';
 import { locales, LOCALE_COOKIE } from '@/i18n/config';
-import { AvailabilityStatus } from '@/types';
+import { AvailabilityStatus, PositionType } from '@/types';
 import { installReferenceReveals } from './reveal';
 import {
   ChatThread, ClubApplicantsCard, ClubApprovalCard, ClubPostCard, CareerTimelineCard, EmailPreviewRow, EXAMPLE,
@@ -358,7 +359,11 @@ function ProductPreview() {
               </Link>
             </div>
             <div className="flex flex-1 flex-col justify-center gap-6 py-6 md:flex-row md:items-center">
-              <div className="font-display text-[64px] font-bold leading-none tracking-[-0.03em] md:flex-1 md:text-[clamp(64px,6.4vw,104px)]" aria-hidden="true">Pojačanje</div>
+              <div className="md:flex-1" aria-hidden="true">
+                <div className="font-display text-[64px] font-bold leading-none tracking-[-0.03em] md:text-[clamp(64px,6.4vw,104px)]">Pojačanje</div>
+                {/* The example player's positions, on a tactics board */}
+                <PositionPitch positions={[PositionType.CentralMidfielder, PositionType.AttackingMidfielder]} size="sm" className="mt-6 rounded-lg ring-1 ring-white/25" />
+              </div>
               <Illustration description={tPrev('profileDescription')} className="w-full md:w-[52%]">
                 <PreviewProfileCard />
               </Illustration>
@@ -380,8 +385,13 @@ function ProductPreview() {
             <div className="mt-2 font-display text-[30px] font-semibold leading-[1.1] tracking-tight text-ink-950 xl:text-[34px]">
               {tPrev('jobLine1')}<br />{tPrev('jobLine2')}
             </div>
-            <div className="mt-6 text-sm text-ink-500">{tPrev('training')}</div>
-            <div className="mt-1 font-display text-2xl font-semibold leading-tight text-ink-950 xl:text-[28px]">{tPrev('trainingValue')}</div>
+            <div className="mt-6 flex items-end justify-between gap-4">
+              <div className="min-w-0">
+                <div className="text-sm text-ink-500">{tPrev('training')}</div>
+                <div className="mt-1 font-display text-2xl font-semibold leading-tight text-ink-950 xl:text-[28px]">{tPrev('trainingValue')}</div>
+              </div>
+              <div aria-hidden="true"><PositionPitch positions={[PositionType.LeftBack]} size="sm" /></div>
+            </div>
             <div className="mt-auto flex items-start gap-3 pt-8">
               <Avatar name={EXAMPLE.clubs[0]} size="md" />
               <div className="min-w-0">

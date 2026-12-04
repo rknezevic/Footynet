@@ -58,6 +58,7 @@ public class UserService : IUserService
                 City = dto.City ?? string.Empty,
                 CountyName = dto.County ?? string.Empty,
                 PrefeeredFootType = dto.PrefeeredFootType ?? PrefeeredFootType.Right,
+                Nationality = Countries.Normalize(dto.Nationality),
                 HnsProfileUrl = string.IsNullOrWhiteSpace(dto.HnsProfileUrl) ? null : dto.HnsProfileUrl.Trim()
             },
             RoleType.Club => new Club

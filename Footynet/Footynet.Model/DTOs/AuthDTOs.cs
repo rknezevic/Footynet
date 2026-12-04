@@ -26,6 +26,8 @@ public class RegisterDto
     public string? County { get; set; }
     public PrefeeredFootType? PrefeeredFootType { get; set; }
     public string? HnsProfileUrl { get; set; }
+    // ISO 3166-1 alpha-2 code; Croatia ("HR") when not sent
+    public string? Nationality { get; set; }
 
     // Club fields
     public string? Name { get; set; }

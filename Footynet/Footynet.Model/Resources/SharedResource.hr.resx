@@ -390,4 +390,7 @@
   <data name="Validation.InvalidHnsProfileUrl" xml:space="preserve">
     <value>Upišite poveznicu na svoj profil na HNS Semaforu (https://semafor.hns.family/...).</value>
   </data>
+  <data name="Validation.InvalidNationality" xml:space="preserve">
+    <value>Odaberite nacionalnost s popisa.</value>
+  </data>
 </root>

@@ -45,7 +45,8 @@
     "status": {
       "Pending": "Na čekanju",
       "Accepted": "Prihvaćeno",
-      "Rejected": "Odbijeno"
+      "Rejected": "Odbijeno",
+      "Cancelled": "Prijava povučena"
     },
     "foot": {
       "Right": "Desna",
@@ -422,7 +423,8 @@
     "career": "Karijera",
     "noCareer": "Još nema navedenih klubova.",
     "present": "danas",
-    "hnsProfile": "Profil na HNS Semaforu"
+    "hnsProfile": "Profil na HNS Semaforu",
+    "nationality": "Nacionalnost"
   },
   "checkEmail": {
     "title": "Provjerite svoj email",
@@ -812,5 +814,18 @@
     "hint": "Pronađite svoj profil na HNS Semaforu i kopirajte poveznicu ovdje. Klubovi će tako lakše provjeriti vaše nastupe.",
     "open": "Otvori HNS Semafor",
     "invalid": "Poveznica mora voditi na vaš profil na semafor.hns.family"
+  },
+  "nationality": {
+    "label": "Nacionalnost",
+    "popular": "Najčešće",
+    "all": "Sve države"
+  },
+  "positionPitch": {
+    "label": "Pozicije na terenu: {positions}",
+    "empty": "Teren bez odabrane pozicije",
+    "main": "Glavna pozicija"
+  },
+  "leagues": {
+    "tier": "{level}. rang"
   }
 }

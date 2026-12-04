@@ -38,7 +38,7 @@ export const PRIVACY: Record<Locale, LegalDocument> = {
         heading: '2. Koje podatke prikupljamo',
         items: [
           'Podaci računa: email adresa, lozinka (spremamo isključivo njezin kriptografski sažetak, nikad samu lozinku), vrsta računa i odabrani jezik.',
-          'Profil igrača: ime, prezime, dob, mjesto i županija, jača noga, pozicije, status dostupnosti, opis, dosadašnji klubovi, poveznica na profil na HNS Semaforu i profilna slika ako ih dodate.',
+          'Profil igrača: ime, prezime, dob, nacionalnost, mjesto i županija, jača noga, pozicije, status dostupnosti, opis, dosadašnji klubovi, poveznica na profil na HNS Semaforu i profilna slika ako ih dodate.',
           'Profil kluba: naziv, liga, mjesto i županija, opis, kontakt telefon i grb ako ga dodate.',
           'Dokumenti koje klub priloži pri registraciji kao dokaz ovlaštenja: vidi ih samo administrator, isključivo radi odobravanja kluba.',
           'Aktivnost na platformi: oglasi, prijave na oglase, motivacijska pisma i poruke između igrača i klubova.',
@@ -123,7 +123,7 @@ export const PRIVACY: Record<Locale, LegalDocument> = {
         heading: '2. What we collect',
         items: [
           'Account data: email address, password (we store only a cryptographic hash, never the password itself), account type and chosen language.',
-          'Player profile: first and last name, age, city and county, preferred foot, positions, availability, description, previous clubs, a link to your HNS Semafor profile and a profile photo if you add them.',
+          'Player profile: first and last name, age, nationality, city and county, preferred foot, positions, availability, description, previous clubs, a link to your HNS Semafor profile and a profile photo if you add them.',
           'Club profile: name, league, city and county, description, contact phone and crest if you add one.',
           'Documents a club attaches at registration as proof of authorisation: only the administrator sees them, solely to approve the club.',
           'Activity on the platform: job ads, applications, cover letters and messages between players and clubs.',

@@ -1,15 +1,18 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import { ExternalLink, Footprints, History, MapPin, Shirt } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
+import { ExternalLink, Flag, Footprints, History, MapPin, Shirt } from 'lucide-react';
 import { useEnumLabels } from '@/i18n/useEnumLabels';
 import { PlayerProfileDto, PreferredFootType } from '@/types';
 import { isHnsProfileUrl } from '@/lib/hns';
+import { countryName } from '@/lib/countries';
+import PositionPitch from '@/components/PositionPitch';
 
 // Read-only player details, shared by the player's own profile and the club's applicant view
 export default function PlayerProfileDetails({ profile }: { profile: PlayerProfileDto }) {
   const t = useTranslations('playerDetails');
   const labels = useEnumLabels();
+  const locale = useLocale();
 
   const positions = profile.positions.map(p => labels.position(p));
 
@@ -17,11 +20,15 @@ export default function PlayerProfileDetails({ profile }: { profile: PlayerProfi
     { icon: Shirt, label: t('positions'), value: positions.length ? positions.join(' · ') : '—' },
     { icon: Footprints, label: t('preferredFoot'), value: labels.foot(profile.prefeeredFootType === PreferredFootType.Left ? 'Left' : 'Right') },
     { icon: MapPin, label: t('location'), value: [profile.city, profile.county].filter(Boolean).join(', ') || '—' },
+    // Older profiles may not have it
+    ...(profile.nationality ? [{ icon: Flag, label: t('nationality'), value: countryName(profile.nationality, locale) }] : []),
   ];
 
   return (
     <div className="space-y-6">
-      <dl className="grid gap-3 sm:grid-cols-3">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+      {profile.positions.length > 0 && <PositionPitch positions={profile.positions} size="md" legend className="mx-auto sm:mx-0" />}
+      <dl className={`grid min-w-0 flex-1 grid-cols-1 gap-3 ${profile.positions.length > 0 || facts.length > 3 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
         {facts.map(({ icon: Icon, label, value }) => (
           <div key={label} className="rounded-xl bg-ink-50 p-4">
             <dt className="mb-1 flex items-center gap-1.5 text-xs font-medium text-ink-500">
@@ -31,6 +38,7 @@ export default function PlayerProfileDetails({ profile }: { profile: PlayerProfi
           </div>
         ))}
       </dl>
+      </div>
 
       {isHnsProfileUrl(profile.hnsProfileUrl) && (
         <a

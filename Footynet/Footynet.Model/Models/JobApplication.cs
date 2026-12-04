@@ -8,6 +8,8 @@ public class JobApplication
     public string? CoverLetter { get; set; }
     public DateTime AppliedAt { get; set; }
     public StatusType Status { get; set; }
+    // When the club first saw that the player withdrew the application; after that it drops out of the club's list
+    public DateTime? WithdrawalSeenAt { get; set; }
     public Player Player { get; set; } = null!;
     public JobAd JobAd { get; set; } = null!;
 }

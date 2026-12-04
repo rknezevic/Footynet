@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Check, Star } from 'lucide-react';
 import CareerEditor from '@/components/CareerEditor';
+import PositionPitch from '@/components/PositionPitch';
 import { useEnumLabels } from '@/i18n/useEnumLabels';
 import { AvailabilityStatus, CareerEntry, PositionType, POSITION_GROUPS, MAX_POSITIONS } from '@/types';
 
@@ -29,7 +30,8 @@ export default function PlayerExtrasFields({ value, onChange }: { value: PlayerE
 
   return (
     <div className="space-y-5">
-      <fieldset>
+      <div className="flex flex-col gap-4 md:flex-row md:items-start">
+      <fieldset className="min-w-0 flex-1">
         <div className="mb-1.5 flex items-baseline justify-between gap-3">
           <legend className="field-label mb-0">{t('positions')}</legend>
           <span className="text-xs text-ink-500">{t('positionsHint', { max: MAX_POSITIONS })}</span>
@@ -72,10 +74,12 @@ export default function PlayerExtrasFields({ value, onChange }: { value: PlayerE
           </p>
         )}
       </fieldset>
+      <PositionPitch positions={value.positions} size="sm" legend className="mx-auto md:mx-0 md:mt-7" />
+      </div>
 
       <div>
         <span className="field-label">{t('availability')}</span>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {AVAILABILITY.map(a => (
             <button
               key={a}

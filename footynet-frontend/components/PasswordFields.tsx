@@ -30,7 +30,7 @@ export default function PasswordFields({ password, confirm, onPasswordChange, on
           aria-describedby="password-rules"
           required
         />
-        <ul id="password-rules" className="mt-2 grid gap-1 text-xs sm:grid-cols-3" aria-live="polite">
+        <ul id="password-rules" className="mt-2 grid grid-cols-1 gap-1 text-xs sm:grid-cols-3" aria-live="polite">
           {PASSWORD_RULES.map(rule => {
             const ok = rule.test(password);
             return (

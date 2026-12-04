@@ -13,11 +13,17 @@ public class JobApplicationRepository : IJobApplicationRepository
     private readonly FootynetDbContext _context;
     private readonly IDbConnection _connection;
 
+    // A withdrawn application stays in the club's list for this long after the club first saw it, so that
+    // reloading or switching the ad filter during the same visit doesn't make it vanish mid-read
+    public static readonly TimeSpan WithdrawnVisibleFor = TimeSpan.FromMinutes(30);
+
     public JobApplicationRepository(FootynetDbContext context, IDbConnection connection)
     {
         _context = context;
         _connection = connection;
     }
+
+    private static DateTime WithdrawnCutoff() => DateTime.UtcNow - WithdrawnVisibleFor;
 
     public async Task<IEnumerable<JobApplication>> GetApplicationsByJobAdAsync(Guid jobAdId, StatusType? status = null, bool orderByDateDesc = true, int page = 1, int pageSize = 10, Guid? clubId = null)
     {
@@ -35,6 +41,7 @@ public class JobApplicationRepository : IJobApplicationRepository
             AND (@clubId IS NULL OR ad.""ClubId"" = @clubId)
             AND p.""IsActive"" = true
             AND (@status IS NULL OR ja.""Status"" = @status)
+            AND (ja.""Status"" <> @cancelled OR ja.""WithdrawalSeenAt"" IS NULL OR ja.""WithdrawalSeenAt"" > @withdrawnCutoff)
             ORDER BY ja.""AppliedAt"" {orderBy}
             LIMIT @pageSize OFFSET @offset";
 
@@ -45,7 +52,7 @@ public class JobApplicationRepository : IJobApplicationRepository
                 application.Player = player;
                 return application;
             },
-            new { jobAdId, status, pageSize, offset, clubId },
+            new { jobAdId, status, pageSize, offset, clubId, cancelled = StatusType.Cancelled, withdrawnCutoff = WithdrawnCutoff() },
             splitOn: "Id"
         );
 
@@ -70,7 +77,7 @@ public class JobApplicationRepository : IJobApplicationRepository
         return list;
     }
 
-    public async Task<int> GetApplicationsCountAsync(Guid jobAdId, StatusType? status = null, Guid? clubId = null)
+    public async Task<int> GetApplicationsCountAsync(Guid jobAdId, StatusType? status = null, Guid? clubId = null, bool includeUnseenWithdrawn = false)
     {
         var sql = @"
             SELECT COUNT(*)
@@ -80,9 +87,27 @@ public class JobApplicationRepository : IJobApplicationRepository
             WHERE ja.""JobAdId"" = @jobAdId
             AND (@clubId IS NULL OR ad.""ClubId"" = @clubId)
             AND p.""IsActive"" = true
-            AND (@status IS NULL OR ja.""Status"" = @status)";
+            AND (@status IS NULL OR ja.""Status"" = @status)
+            AND (ja.""Status"" <> @cancelled
+                 OR (@includeUnseenWithdrawn AND (ja.""WithdrawalSeenAt"" IS NULL OR ja.""WithdrawalSeenAt"" > @withdrawnCutoff)))";
 
-        return await _connection.ExecuteScalarAsync<int>(sql, new { jobAdId, status, clubId });
+        return await _connection.ExecuteScalarAsync<int>(sql, new
+        {
+            jobAdId, status, clubId, includeUnseenWithdrawn,
+            cancelled = StatusType.Cancelled,
+            withdrawnCutoff = WithdrawnCutoff()
+        });
+    }
+
+    public async Task MarkWithdrawalsSeenAsync(IEnumerable<Guid> applicationIds)
+    {
+        var ids = applicationIds.Distinct().ToArray();
+        if (ids.Length == 0) return;
+
+        await _connection.ExecuteAsync(@"
+            UPDATE ""JobApplications"" SET ""WithdrawalSeenAt"" = @now
+            WHERE ""Id"" = ANY(@ids) AND ""Status"" = @cancelled AND ""WithdrawalSeenAt"" IS NULL",
+            new { ids, now = DateTime.UtcNow, cancelled = StatusType.Cancelled });
     }
 
     public async Task<JobApplication?> GetByIdAsync(Guid id)

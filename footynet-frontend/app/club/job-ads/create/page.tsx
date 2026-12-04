@@ -11,6 +11,7 @@ import { useEnumLabels } from '@/i18n/useEnumLabels';
 import PageShell from '@/components/PageShell';
 import PageHeader from '@/components/PageHeader';
 import Card from '@/components/Card';
+import PositionPitch from '@/components/PositionPitch';
 import Button from '@/components/Button';
 import ErrorMessage from '@/components/ErrorMessage';
 import FormInput from '@/components/FormInput';
@@ -56,10 +57,15 @@ export default function CreateJobAdPage() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {error && <ErrorMessage message={error} />}
           <FormInput label={t('adTitle')} type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('titlePlaceholder')} maxLength={100} required />
-          <FormSelect label={t('position')} value={positionId} onChange={(e) => setPositionId(e.target.value)} required>
-            <option value="">{t('selectPosition')}</option>
-            {positions.map(p => <option key={p.id} value={p.id}>{labels.position(p.name)}</option>)}
-          </FormSelect>
+          <div className="flex items-start gap-5">
+            <div className="flex-1">
+              <FormSelect label={t('position')} value={positionId} onChange={(e) => setPositionId(e.target.value)} required>
+                <option value="">{t('selectPosition')}</option>
+                {positions.map(p => <option key={p.id} value={p.id}>{labels.position(p.name)}</option>)}
+              </FormSelect>
+            </div>
+            <PositionPitch positions={positionId === '' ? [] : [parseInt(positionId)]} size="sm" />
+          </div>
           <FormTextarea label={t('description')} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t('descriptionPlaceholder')} rows={7} required />
           <Button type="submit" size="lg" className="w-full" disabled={submitting}><Megaphone className="h-4 w-4" />{t('submit')}</Button>
         </form>

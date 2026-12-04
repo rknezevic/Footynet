@@ -7,7 +7,9 @@ export enum RoleType {
 export enum StatusType {
   Pending = 0,
   Accepted = 1,
-  Rejected = 2
+  Rejected = 2,
+  // Withdrawn by the player
+  Cancelled = 3
 }
 
 export enum PreferredFootType {
@@ -72,6 +74,8 @@ export interface RegisterDto {
   prefeeredFootType?: PreferredFootType;
   // Optional link to the player's HNS Semafor profile
   hnsProfileUrl?: string;
+  // ISO 3166-1 alpha-2 code, e.g. "HR"
+  nationality?: string;
   name?: string;
   leagueId?: string;
   // Clubs: proof that the person may register the club (1 to 3 files)
@@ -119,6 +123,8 @@ export interface PlayerProfileDto {
   career: CareerEntry[];
   photoUrl?: string | null;
   hnsProfileUrl?: string | null;
+  // ISO 3166-1 alpha-2 code; null for older profiles
+  nationality?: string | null;
 }
 
 export interface UpdatePlayerProfileDto {
@@ -135,6 +141,8 @@ export interface UpdatePlayerProfileDto {
   career: CareerEntry[];
   // Left out (or null) keeps the stored link, "" removes it
   hnsProfileUrl?: string | null;
+  // Left out (or null) keeps the stored nationality
+  nationality?: string | null;
 }
 
 export interface ClubProfileDto {

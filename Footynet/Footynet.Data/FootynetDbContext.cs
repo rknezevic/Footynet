@@ -56,6 +56,7 @@ public class FootynetDbContext : DbContext
             e.Property(c => c.CountyName).HasColumnName("County");
         });
         modelBuilder.Entity<Player>().Property(p => p.HnsProfileUrl).HasMaxLength(HnsSemafor.MaxUrlLength);
+        modelBuilder.Entity<Player>().Property(p => p.Nationality).HasMaxLength(2);
 
         modelBuilder.Entity<ClubDocument>(e =>
         {

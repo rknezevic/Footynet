@@ -18,6 +18,7 @@ import ErrorMessage from '@/components/ErrorMessage';
 import FormTextarea from '@/components/FormTextarea';
 import Loading from '@/components/Loading';
 import ReportUserButton from '@/components/ReportUserButton';
+import PositionPitch from '@/components/PositionPitch';
 
 export default function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -63,14 +64,19 @@ export default function JobDetailPage({ params }: { params: Promise<{ id: string
         subtitle={`${job.clubName} · ${job.leagueName}`}
       />
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-3" title={t('aboutRole')}>
-          <div className="mb-5 flex flex-wrap gap-2">
-            <Badge tone="green">{labels.position(job.requiredPositionName)}</Badge>
-            <Badge>{job.leagueName}</Badge>
+          <div className="flex flex-col gap-6 sm:flex-row-reverse sm:items-start">
+            <PositionPitch positions={[job.requiredPositionName]} size="md" className="mx-auto sm:mx-0" />
+            <div className="min-w-0 flex-1">
+              <div className="mb-5 flex flex-wrap gap-2">
+                <Badge tone="green">{labels.position(job.requiredPositionName)}</Badge>
+                <Badge>{job.leagueName}</Badge>
+              </div>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-ink-700">{job.description}</p>
+              <p className="mt-5 text-xs text-ink-400">{t('posted', { date: format.dateTime(new Date(job.createdAt), { dateStyle: 'medium' }) })}</p>
+            </div>
           </div>
-          <p className="whitespace-pre-line text-sm leading-relaxed text-ink-700">{job.description}</p>
-          <p className="mt-5 text-xs text-ink-400">{t('posted', { date: format.dateTime(new Date(job.createdAt), { dateStyle: 'medium' }) })}</p>
         </Card>
 
         <Card className="lg:col-span-2" title={t('applyTitle')}>

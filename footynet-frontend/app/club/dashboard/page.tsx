@@ -13,6 +13,7 @@ import PageShell from '@/components/PageShell';
 import PageHeader from '@/components/PageHeader';
 import Card from '@/components/Card';
 import Avatar from '@/components/Avatar';
+import PositionPitch from '@/components/PositionPitch';
 import Badge from '@/components/Badge';
 import Button from '@/components/Button';
 import EmptyState from '@/components/EmptyState';
@@ -114,7 +115,7 @@ export default function ClubDashboard() {
         actions={<Link href="/club/job-ads/create"><Button variant="secondary"><Plus className="h-4 w-4" />{t('createNew')}</Button></Link>}
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[
           { label: t('openAds'), value: openAds, icon: Megaphone },
           { label: t('closedAds'), value: ads.length - openAds, icon: Lock },
@@ -130,7 +131,7 @@ export default function ClubDashboard() {
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card title={t('clubInfo')} action={<Link href="/club/profile" className="inline-flex items-center gap-1 text-sm font-medium text-pitch-700 hover:text-pitch-800"><Pencil className="h-3.5 w-3.5" />{tCommon('edit')}</Link>}>
           <p className="mb-4 whitespace-pre-line text-sm leading-relaxed text-ink-600">{profile.description || '—'}</p>
           <dl className="space-y-3 border-t border-ink-100 pt-4 text-sm">
@@ -153,7 +154,9 @@ export default function ClubDashboard() {
               {ads.map(ad => {
                 const closed = ad.adStatus === 'Closed';
                 return (
-                  <li key={ad.id} className="py-4 first:pt-0 last:pb-0">
+                  <li key={ad.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                    <PositionPitch positions={[ad.requiredPosition]} size="xs" className={closed ? 'opacity-50' : ''} />
+                    <div className="min-w-0 flex-1">
                     <div className="mb-1 flex flex-wrap items-center gap-2">
                       <h4 className={`font-semibold ${closed ? 'text-ink-400' : 'text-ink-900'}`}>{ad.title}</h4>
                       <Badge tone="green">{labels.position(ad.requiredPosition)}</Badge>
@@ -172,6 +175,7 @@ export default function ClubDashboard() {
                         <Button variant="secondary" size="sm" onClick={() => handleReopenAd(ad.id)}><RotateCcw className="h-3.5 w-3.5" />{t('reopenAd')}</Button>
                       )}
                       <Link href={`/club/applications?jobAdId=${ad.id}`}><Button variant="ghost" size="sm"><FileText className="h-3.5 w-3.5" />{t('viewApplications')}</Button></Link>
+                    </div>
                     </div>
                   </li>
                 );

@@ -122,7 +122,7 @@ export default function ClubApplications() {
       ) : (
         <div className="space-y-4">
           {allApplications.map(app => (
-            <Card key={app.id}>
+            <Card key={app.id} className={app.status === StatusType.Cancelled ? 'opacity-60' : ''}>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                 <Avatar name={fullName(app.player)} photo={app.player.photoUrl} size="lg" />
                 <div className="min-w-0 flex-1">
@@ -137,7 +137,8 @@ export default function ClubApplications() {
                       t('appliedOn', { date: format.dateTime(new Date(app.appliedAt), { dateStyle: 'medium' }) }),
                     ].filter(Boolean).join(' · ')}
                   </p>
-                  {app.coverLetter && (
+                  {/* A withdrawn application's message no longer matters to the club */}
+                  {app.coverLetter && app.status !== StatusType.Cancelled && (
                     <blockquote className="mb-3 rounded-xl border-l-4 border-pitch-200 bg-ink-50 px-4 py-3 text-sm leading-relaxed text-ink-700">
                       {app.coverLetter}
                     </blockquote>

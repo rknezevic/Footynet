@@ -102,7 +102,7 @@ export default function ClubProfilePage() {
                 <label className="field-label">{t('city')}</label>
                 <CityAutocomplete value={city} county={county} onSelect={(c, co) => { setCity(c); setCounty(co); }} />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FormSelect label={t('league')} value={leagueId} onChange={(e) => setLeagueId(e.target.value)} required>
                   <option value="">{t('selectLeague')}</option>
                   <LeagueOptions leagues={leagues} />
@@ -119,7 +119,7 @@ export default function ClubProfilePage() {
         </form>
       ) : (
         <Card title={t('details')}>
-          <dl className="mb-6 grid gap-3 sm:grid-cols-3">
+          <dl className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {facts.map(({ icon: Icon, label, value, href }) => (
               <div key={label} className="rounded-xl bg-ink-50 p-4">
                 <dt className="mb-1 flex items-center gap-1.5 text-xs font-medium text-ink-500"><Icon className="h-3.5 w-3.5" />{label}</dt>

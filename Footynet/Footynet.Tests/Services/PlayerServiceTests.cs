@@ -51,7 +51,7 @@ public class PlayerServiceTests
     [Fact]
     public async Task Apply_AfterCancelling_ReopensTheSameApplication()
     {
-        var cancelled = new JobApplication { Id = Guid.NewGuid(), PlayerId = _playerId, JobAdId = _openAd.Id, Status = StatusType.Cancelled, CoverLetter = "staro" };
+        var cancelled = new JobApplication { Id = Guid.NewGuid(), PlayerId = _playerId, JobAdId = _openAd.Id, Status = StatusType.Cancelled, CoverLetter = "staro", WithdrawalSeenAt = DateTime.UtcNow };
         _playerRepository.Setup(r => r.GetApplicationForJobAdAsync(_playerId, _openAd.Id)).ReturnsAsync(cancelled);
 
         var result = await _service.ApplyToJobAsync(_playerId, Apply("novo"));
@@ -59,6 +59,8 @@ public class PlayerServiceTests
         Assert.Equal(cancelled.Id, result.Id);
         Assert.Equal(StatusType.Pending, cancelled.Status);
         Assert.Equal("novo", cancelled.CoverLetter);
+        // The club sees the new application again, not a withdrawn one it already dismissed
+        Assert.Null(cancelled.WithdrawalSeenAt);
         _playerRepository.Verify(r => r.UpdateApplicationAsync(cancelled), Times.Once);
         _playerRepository.Verify(r => r.CreateApplicationAsync(It.IsAny<JobApplication>()), Times.Never);
     }
@@ -85,5 +87,18 @@ public class PlayerServiceTests
         await _service.UpdatePlayerProfileAsync(_playerId, new UpdatePlayerProfileDto { FirstName = "Ivan", LastName = "Horvat", City = "Split", HnsProfileUrl = sent });
 
         Assert.Equal(expected, player.HnsProfileUrl);
+    }
+
+    [Theory]
+    [InlineData(null, "BA")]   // not sent: kept
+    [InlineData("si", "SI")]
+    public async Task UpdateProfile_Nationality(string? sent, string expected)
+    {
+        var player = new Player { Id = _playerId, Nationality = "BA" };
+        _playerRepository.Setup(r => r.GetByIdAsync(_playerId)).ReturnsAsync(player);
+
+        await _service.UpdatePlayerProfileAsync(_playerId, new UpdatePlayerProfileDto { FirstName = "Ivan", LastName = "Horvat", City = "Split", Nationality = sent });
+
+        Assert.Equal(expected, player.Nationality);
     }
 }

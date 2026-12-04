@@ -35,6 +35,7 @@ public class PlayerService : IPlayerService
         if (application != null)
         {
             application.Status = StatusType.Pending;
+            application.WithdrawalSeenAt = null;
             application.CoverLetter = dto.CoverLetter;
             application.AppliedAt = DateTime.UtcNow;
             await _playerRepository.UpdateApplicationAsync(application);
@@ -92,6 +93,8 @@ public class PlayerService : IPlayerService
         foreach (var (position, index) in dto.Positions.Select((p, i) => (p, i)))
             player.Positions.Add(new PlayerPosition { Position = position, SortOrder = index });
         player.Availability = dto.Availability;
+        if (!string.IsNullOrWhiteSpace(dto.Nationality))
+            player.Nationality = Countries.Normalize(dto.Nationality);
         if (dto.HnsProfileUrl != null)
             player.HnsProfileUrl = dto.HnsProfileUrl.Trim() is { Length: > 0 } url ? url : null;
 

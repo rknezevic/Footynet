@@ -78,6 +78,29 @@ public class RegisterDtoValidatorTests
 
     [Theory]
     [InlineData(null)]
+    [InlineData("HR")]
+    [InlineData("ba")]
+    [InlineData("XK")]
+    public void Player_Nationality_KnownOrMissing_Passes(string? code)
+    {
+        var dto = ValidPlayer();
+        dto.Nationality = code;
+        _validator.TestValidate(dto).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Theory]
+    [InlineData("XX")]
+    [InlineData("HRV")]
+    [InlineData("Hrvatska")]
+    public void Player_Nationality_Unknown_Fails(string code)
+    {
+        var dto = ValidPlayer();
+        dto.Nationality = code;
+        _validator.TestValidate(dto).ShouldHaveValidationErrorFor(x => x.Nationality);
+    }
+
+    [Theory]
+    [InlineData(null)]
     [InlineData("")]
     [InlineData("https://semafor.hns.family/igraci/12345/ivan-horvat/")]
     public void Player_HnsLink_EmptyOrSemafor_Passes(string? url)

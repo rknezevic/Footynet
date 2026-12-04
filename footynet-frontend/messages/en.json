@@ -45,7 +45,8 @@
     "status": {
       "Pending": "Pending",
       "Accepted": "Accepted",
-      "Rejected": "Rejected"
+      "Rejected": "Rejected",
+      "Cancelled": "Application withdrawn"
     },
     "foot": {
       "Right": "Right",
@@ -422,7 +423,8 @@
     "career": "Career",
     "noCareer": "No clubs listed yet.",
     "present": "present",
-    "hnsProfile": "HNS Semafor profile"
+    "hnsProfile": "HNS Semafor profile",
+    "nationality": "Nationality"
   },
   "checkEmail": {
     "title": "Check your inbox",
@@ -812,5 +814,18 @@
     "hint": "Find your profile on HNS Semafor and paste its link here, so clubs can easily check your appearances.",
     "open": "Open HNS Semafor",
     "invalid": "The link must lead to your profile on semafor.hns.family"
+  },
+  "nationality": {
+    "label": "Nationality",
+    "popular": "Most common",
+    "all": "All countries"
+  },
+  "positionPitch": {
+    "label": "Positions on the pitch: {positions}",
+    "empty": "Pitch with no position chosen",
+    "main": "Main position"
+  },
+  "leagues": {
+    "tier": "Tier {level}"
   }
 }

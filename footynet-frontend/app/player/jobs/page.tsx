@@ -13,6 +13,7 @@ import PageShell from '@/components/PageShell';
 import PageHeader from '@/components/PageHeader';
 import Card from '@/components/Card';
 import Avatar from '@/components/Avatar';
+import PositionPitch from '@/components/PositionPitch';
 import Badge from '@/components/Badge';
 import Button from '@/components/Button';
 import EmptyState from '@/components/EmptyState';
@@ -59,7 +60,7 @@ export default function PlayerJobsPage() {
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
 
       <Card className="mb-6">
-        <form onSubmit={handleSearch} className="grid gap-4 md:grid-cols-[2fr_1fr_1fr_auto] md:items-end">
+        <form onSubmit={handleSearch} className="grid grid-cols-1 gap-4 md:grid-cols-[2fr_1fr_1fr_auto] md:items-end">
           <div>
             <label className="field-label" htmlFor="job-search">{t('search')}</label>
             <div className="relative">
@@ -95,7 +96,7 @@ export default function PlayerJobsPage() {
       ) : (
         <>
         <p className="mb-4 text-sm text-ink-500">{t('resultCount', { count: jobs.length })}</p>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {jobs.map((job) => (
             <Link key={job.id} href={`/player/jobs/${job.id}`} className="group">
               <Card hover className="flex h-full flex-col">
@@ -105,6 +106,7 @@ export default function PlayerJobsPage() {
                     <h3 className="truncate text-lg font-semibold text-ink-900 group-hover:text-pitch-700">{job.title}</h3>
                     <p className="truncate text-sm text-ink-500">{job.clubName}</p>
                   </div>
+                  <PositionPitch positions={[job.requiredPositionName]} size="xs" />
                 </div>
                 <p className="mb-5 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-600">{job.description}</p>
                 <div className="flex flex-wrap items-center gap-2">

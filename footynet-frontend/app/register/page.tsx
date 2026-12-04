@@ -21,6 +21,8 @@ import PasswordFields from '@/components/PasswordFields';
 import { isPasswordValid } from '@/lib/password';
 import { birthDateLimits } from '@/lib/birthDate';
 import HnsProfileField from '@/components/HnsProfileField';
+import NationalitySelect from '@/components/NationalitySelect';
+import { DEFAULT_NATIONALITY } from '@/lib/countries';
 import ClubDocumentsPicker from '@/components/ClubDocumentsPicker';
 import { toRegisterDocument } from '@/lib/clubDocuments';
 
@@ -49,6 +51,7 @@ export default function RegisterPage() {
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [preferredFootType, setPreferredFootType] = useState<PreferredFootType>(PreferredFootType.Right);
   const [hnsProfileUrl, setHnsProfileUrl] = useState('');
+  const [nationality, setNationality] = useState(DEFAULT_NATIONALITY);
 
   // Club fields
   const [name, setName] = useState('');
@@ -96,7 +99,7 @@ export default function RegisterPage() {
         email, password, confirmPassword, role: role!, acceptTerms,
         city, county, description,
         ...(role === RoleType.Player
-          ? { firstName, lastName, dateOfBirth, prefeeredFootType: preferredFootType, hnsProfileUrl: hnsProfileUrl.trim() || undefined }
+          ? { firstName, lastName, dateOfBirth, prefeeredFootType: preferredFootType, nationality, hnsProfileUrl: hnsProfileUrl.trim() || undefined }
           : { name, leagueId, documents: await Promise.all(documents.map(toRegisterDocument)) })
       };
       await authService.register(registerData);
@@ -145,7 +148,7 @@ export default function RegisterPage() {
 
       {step === 1 && (
         <div>
-          <div className="mb-8 grid gap-4 sm:grid-cols-2">
+          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {roleCard(RoleType.Player, UserRound, t('player'), t('playerDescription'))}
             {roleCard(RoleType.Club, Shield, t('club'), t('clubDescription'))}
           </div>
@@ -169,11 +172,11 @@ export default function RegisterPage() {
         <form onSubmit={handleFinalSubmit} className="space-y-4">
           {role === RoleType.Player ? (
             <>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FormInput label={t('firstName')} type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
                 <FormInput label={t('lastName')} type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FormInput label={t('dateOfBirth')} type="date" value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} min={birthLimits.min} max={birthLimits.max} required />
                 <FormSelect label={t('preferredFoot')} value={preferredFootType} onChange={(e) => setPreferredFootType(parseInt(e.target.value) as PreferredFootType)}>
                   <option value={PreferredFootType.Right}>{tEnums('foot.Right')}</option>
@@ -184,6 +187,7 @@ export default function RegisterPage() {
                 <label className="field-label">{t('city')}</label>
                 <CityAutocomplete value={city} county={county} onSelect={(c, co) => { setCity(c); setCounty(co); }} />
               </div>
+              <NationalitySelect value={nationality} onChange={setNationality} />
               <FormTextarea label={t('description')} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t('playerDescriptionPlaceholder')} rows={3} />
               <HnsProfileField value={hnsProfileUrl} onChange={setHnsProfileUrl} />
             </>

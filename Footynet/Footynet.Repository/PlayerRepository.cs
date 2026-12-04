@@ -72,6 +72,7 @@ public class PlayerRepository : IPlayerRepository
         if (application != null)
         {
             application.Status = StatusType.Cancelled;
+            application.WithdrawalSeenAt = null;
             _context.JobApplications.Update(application);
             await _context.SaveChangesAsync();
         }

@@ -55,6 +55,8 @@ public class RegisterDtoValidator : AbstractValidator<RegisterDto>
                 .NotEmpty().WithMessage(AppMessages.Validation.CityRequired);
 
             RuleFor(x => x.HnsProfileUrl).HnsProfileUrl();
+
+            RuleFor(x => x.Nationality).Nationality();
         });
 
         When(x => x.Role == RoleType.Club, () =>
@@ -104,6 +106,14 @@ public class ResetPasswordDtoValidator : AbstractValidator<ResetPasswordDto>
         RuleFor(x => x.ConfirmPassword)
             .Equal(x => x.Password).WithMessage(AppMessages.Validation.PasswordsDoNotMatch);
     }
+}
+
+public static class NationalityRules
+{
+    // Optional (Croatia is used when it's missing); when given, a known country code
+    public static IRuleBuilderOptions<T, string?> Nationality<T>(this IRuleBuilder<T, string?> rule) => rule
+        .Must(code => string.IsNullOrWhiteSpace(code) || Countries.IsValid(Countries.Normalize(code)))
+        .WithMessage(AppMessages.Validation.InvalidNationality);
 }
 
 public static class HnsLinkRules

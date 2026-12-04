@@ -26,6 +26,8 @@ public class PlayerProfileDto
     public List<CareerEntryDto> Career { get; set; } = [];
     public string? PhotoUrl { get; set; }
     public string? HnsProfileUrl { get; set; }
+    // ISO 3166-1 alpha-2 code; null for older profiles that never set it
+    public string? Nationality { get; set; }
 
     public static PlayerProfileDto From(Player player) => new()
     {
@@ -42,6 +44,7 @@ public class PlayerProfileDto
         Positions = player.Positions.OrderBy(p => p.SortOrder).Select(p => p.Position).ToList(),
         Availability = player.Availability,
         HnsProfileUrl = player.HnsProfileUrl,
+        Nationality = player.Nationality,
         Career = player.CareerEntries
             .OrderBy(c => c.SortOrder)
             .Select(c => new CareerEntryDto { ClubName = c.ClubName, FromYear = c.FromYear, ToYear = c.ToYear })
@@ -71,6 +74,8 @@ public class UpdatePlayerProfileDto
     public AvailabilityStatus Availability { get; set; }
     // Null keeps the stored link (older app versions don't send it), an empty string removes it
     public string? HnsProfileUrl { get; set; }
+    // ISO 3166-1 alpha-2 code; null keeps the stored value
+    public string? Nationality { get; set; }
     // Replaces the whole career list, in the given order
     public List<CareerEntryDto> Career { get; set; } = [];
 }

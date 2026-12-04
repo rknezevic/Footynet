@@ -103,6 +103,7 @@ public static class AppMessages
     {
         public const string EmailRequired = "Validation.EmailRequired";
         public const string InvalidHnsProfileUrl = "Validation.InvalidHnsProfileUrl";
+        public const string InvalidNationality = "Validation.InvalidNationality";
         public const string InvalidEmail = "Validation.InvalidEmail";
         public const string PasswordRequired = "Validation.PasswordRequired";
         public const string PasswordTooShort = "Validation.PasswordTooShort";

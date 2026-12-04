@@ -40,6 +40,8 @@ public class UpdatePlayerProfileDtoValidator : AbstractValidator<UpdatePlayerPro
 
         RuleFor(x => x.HnsProfileUrl).HnsProfileUrl();
 
+        RuleFor(x => x.Nationality).Nationality();
+
         RuleFor(x => x.Career)
             .Must(c => c.Count <= 20).WithMessage(AppMessages.Validation.TooManyClubs);
 

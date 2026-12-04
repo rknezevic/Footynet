@@ -13,7 +13,7 @@ export default function AuthLayout({ children, wide = false }: { children: React
   const points = [t('point1'), t('point2'), t('point3')];
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div className="grid grid-cols-1 min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <aside className="relative hidden overflow-hidden bg-[#052E22] p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="pitch-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative"><Logo variant="light" size="lg" /></div>
