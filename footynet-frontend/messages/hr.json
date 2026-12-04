@@ -827,5 +827,8 @@
   },
   "leagues": {
     "tier": "{level}. rang"
+  },
+  "contact": {
+    "prompt": "Imaš prijedlog ili poteškoću? Javi se na"
   }
 }

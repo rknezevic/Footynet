@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { CheckCircle2 } from 'lucide-react';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import Logo from '@/components/Logo';
+import ContactLine from '@/components/ContactLine';
 
 // Split screen for login / register / onboarding: green brand panel + form
 export default function AuthLayout({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
@@ -43,6 +44,7 @@ export default function AuthLayout({ children, wide = false }: { children: React
         <div className="flex flex-1 items-center justify-center py-10">
           <div className={`w-full animate-fade-in-up ${wide ? 'max-w-2xl' : 'max-w-md'}`}>{children}</div>
         </div>
+        <ContactLine className="text-center" />
       </main>
     </div>
   );

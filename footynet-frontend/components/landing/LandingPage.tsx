@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import Logo from '@/components/Logo';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import ContactLine from '@/components/ContactLine';
 import PositionPitch from '@/components/PositionPitch';
 import Avatar from '@/components/Avatar';
 import AvailabilityBadge from '@/components/AvailabilityBadge';
@@ -741,6 +742,7 @@ function Footer() {
           <div className="lg:col-span-5">
             <div className="font-display text-[28px] font-bold tracking-tight">Poja<span className="text-pitch-300">čanje</span></div>
             <p className="mt-4 max-w-sm text-lg text-white/70 md:text-xl">{tFooter('description')}</p>
+            <ContactLine tone="dark" className="mt-6 max-w-sm !text-sm" />
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5 lg:col-start-8">
             <nav aria-label={tFooter('explore')}>

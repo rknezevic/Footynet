@@ -827,5 +827,8 @@
   },
   "leagues": {
     "tier": "Tier {level}"
+  },
+  "contact": {
+    "prompt": "Have a suggestion or a problem? Write to"
   }
 }
