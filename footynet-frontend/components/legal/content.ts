@@ -3,7 +3,7 @@ import type { Locale } from '@/i18n/config';
 // Who runs Pojačanje, shown in the Privacy Policy and Terms of Use
 export const OPERATOR = {
   name: 'Robert Knežević',
-  email: 'knezevic3112@gmail.com',
+  email: 'kontakt@pojacanje.eu',
 };
 
 export const LAST_UPDATED: Record<Locale, string> = {
