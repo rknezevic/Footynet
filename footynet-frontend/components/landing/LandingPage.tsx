@@ -81,18 +81,42 @@ function ExampleTag({ className = '' }: { className?: string }) {
 
 /* ---------- Navigation: mobile sheet + top bar ---------- */
 
+// How long the mobile menu takes to slide in or out
+const MENU_MS = 260;
+
 function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const tn = useTranslations('landing.nav');
   const tc = useTranslations('landing.common');
   const sheetRef = useRef<HTMLDivElement>(null);
+  // mounted: the sheet is in the page; shown: it has animated in. Opening mounts it first and shows it a frame
+  // later so the transition runs; closing hides it first and unmounts it once the transition is over.
+  const [mounted, setMounted] = useState(open);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    if (open) { setMounted(true); return; }
+    setShown(false);
+    const timer = setTimeout(() => setMounted(false), MENU_MS);
+    return () => clearTimeout(timer);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || !mounted) return;
+    // Reading the layout makes the browser apply the hidden starting styles first, so the change to shown animates
+    sheetRef.current?.getBoundingClientRect();
+    setShown(true);
+  }, [open, mounted]);
 
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    sheetRef.current?.querySelector<HTMLElement>('button, a')?.focus();
     return () => { document.body.style.overflow = previous; };
   }, [open]);
+
+  useEffect(() => {
+    if (shown) sheetRef.current?.querySelector<HTMLElement>('button, a')?.focus();
+  }, [shown]);
 
   const onKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === 'Escape') { onClose(); return; }
@@ -103,13 +127,20 @@ function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   };
 
-  if (!open) return null;
+  if (!mounted) return null;
+  // Contents rise in one after another, shortly after the sheet itself
+  const rise = (step: number) => ({
+    className: `transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${shown ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`,
+    style: { transitionDelay: shown ? `${80 + step * 45}ms` : '0ms' },
+  });
   const links = [
     { group: tn('groupPlayers'), items: [{ href: '#players', label: tn('forPlayers') }, { href: '#features', label: tn('features') }] },
     { group: tn('groupClubs'), items: [{ href: '#clubs', label: tn('forClubs') }, { href: '#faq', label: tn('faq') }] },
   ];
   return (
-    <div ref={sheetRef} role="dialog" aria-modal="true" aria-label={tn('openMenu')} onKeyDown={onKeyDown} className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white px-6 pb-8">
+    <div ref={sheetRef} role="dialog" aria-modal="true" aria-label={tn('openMenu')} onKeyDown={onKeyDown} className={`fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white px-6 pb-8 transition-[opacity,transform] ease-out motion-reduce:transition-none ${shown ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'}`}
+      style={{ transitionDuration: `${MENU_MS}ms` }}
+      >
       <div className="flex h-16 shrink-0 items-center justify-between">
         <Logo />
         <button type="button" onClick={onClose} aria-label={tn('closeMenu')} className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-ink-900 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-pitch-600">
@@ -117,19 +148,19 @@ function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
         </button>
       </div>
       <nav className="mt-6 space-y-8" aria-label={tn('home')}>
-        {links.map(g => (
-          <div key={g.group}>
+        {links.map((g, i) => (
+          <div key={g.group} {...rise(i)}>
             <div className="text-[15px] text-ink-500">{g.group}</div>
             {g.items.map(i => <a key={i.href} href={i.href} onClick={onClose} className={`${navLinkStacked} min-h-11 text-2xl font-display`}>{i.label}</a>)}
           </div>
         ))}
-        <div>
+        <div {...rise(links.length)}>
           <div className="text-[15px] text-ink-500">{tn('language')}</div>
           <LocaleToggle />
         </div>
       </nav>
-      <div className="mt-auto space-y-3 pt-10">
-        <Link href="/login" className={`${navLink} w-full justify-center`}>{tc('signIn')}</Link>
+      <div className={`mt-auto space-y-3 pt-10 ${rise(links.length + 1).className}`} style={rise(links.length + 1).style}>
+        <Link href="/login" className={`${btnPrimary} w-full`}>{tc('signIn')}</Link>
         <Link href="/register" className={`${btnPrimary} w-full`}>{tc('register')}</Link>
       </div>
     </div>
