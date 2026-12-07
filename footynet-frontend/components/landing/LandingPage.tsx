@@ -211,13 +211,13 @@ function Hero() {
     <header id="top" className="landing-anchor bg-white">
       <div className="mx-auto max-w-[1440px] px-6 pb-16 pt-14 lg:px-10 lg:pb-24 lg:pt-20">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="hero-in font-display text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink-950 md:text-[56px] lg:text-[64px] text-balance">
+          <h1 className="font-display text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink-950 md:text-[56px] lg:text-[64px] text-balance">
             {th('title')}
           </h1>
-          <p className="hero-in mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-600 md:text-xl" style={{ animationDelay: '80ms' }}>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-600 md:text-xl">
             {th('heading')}
           </p>
-          <div className="hero-in mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center" style={{ animationDelay: '160ms' }}>
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Link href="/register" className={`${btnPrimary} min-h-12 px-7 text-base`}>{tc('register')}<ArrowRight className="h-4 w-4" /></Link>
             <Link
               href="/login"
@@ -230,8 +230,8 @@ function Hero() {
 
         {/* Two product frames, side by side on large screens */}
         <div className="mt-14 grid gap-6 lg:mt-20 lg:grid-cols-2">
-          {frames.map((f, i) => (
-            <figure key={f.title} className="hero-fade" style={{ animationDelay: `${240 + i * 120}ms` }}>
+          {frames.map(f => (
+            <figure key={f.title}>
               <figcaption className="mb-4 text-center lg:text-left">
                 <div className="font-display text-lg font-semibold text-ink-950">{f.title}</div>
                 <div className="text-ink-500">{f.meta}</div>

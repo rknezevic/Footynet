@@ -35,8 +35,6 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in-up,
   .animate-pulse,
-  .hero-in,
-  .hero-fade,
   .role-choice-selected,
   .hover-lift {
     animation: none !important;
@@ -62,18 +60,8 @@
   }
 }
 
-/* Landing page */
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-}
-/* Runs from first paint only; 'backwards' leaves no transform behind afterwards */
-.hero-in {
-  animation: hero-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-@keyframes hero-fade-kf { from { opacity: 0; } to { opacity: 1; } }
-.hero-fade { animation: hero-fade-kf 500ms ease-out backwards; }
+/* Landing page: the hero has no entrance animation on purpose. Anything visible when the page
+   opens is shown in its final state on the first paint, so the page never looks half-loaded. */
 
 /* Role choice preview: the selected border settles in after the panel appears */
 @keyframes choice-select { from { border-color: rgb(203 213 225); } to { border-color: rgb(4 120 87); } }

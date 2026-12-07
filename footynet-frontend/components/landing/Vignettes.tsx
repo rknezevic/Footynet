@@ -59,8 +59,8 @@ export function HeroJobBoard() {
         <span className="h-2 w-2 rounded-full bg-pitch-600" />
       </div>
       <ul className="divide-y divide-ink-100">
-        {rows.map((r, i) => (
-          <li key={r.club} className="hero-fade flex items-center gap-3 py-2.5 sm:py-3" style={{ animationDelay: `${420 + i * 70}ms` }}>
+        {rows.map(r => (
+          <li key={r.club} className="flex items-center gap-3 py-2.5 sm:py-3">
             <Avatar name={r.club} size="sm" />
             <div className="min-w-0 flex-1">
               <div className="text-sm font-semibold leading-snug text-ink-900">{r.title}<span className="font-normal text-ink-500"> · {r.club}</span></div>

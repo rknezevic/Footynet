@@ -42,7 +42,7 @@ export default function AuthLayout({ children, wide = false }: { children: React
           <LanguageSwitcher />
         </div>
         <div className="flex flex-1 items-center justify-center py-10">
-          <div className={`w-full animate-fade-in-up ${wide ? 'max-w-2xl' : 'max-w-md'}`}>{children}</div>
+          <div className={`w-full ${wide ? 'max-w-2xl' : 'max-w-md'}`}>{children}</div>
         </div>
         <ContactLine className="text-center" />
       </main>

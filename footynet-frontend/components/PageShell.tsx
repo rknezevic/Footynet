@@ -8,7 +8,7 @@ export default function PageShell({ children, width = 'wide' }: { children: Reac
   return (
     <div className="flex min-h-screen flex-col">
       <UnifiedNavBar />
-      <main className={`mx-auto w-full ${max} flex-1 animate-fade-in-up px-4 py-8 sm:px-6 lg:px-8`}>
+      <main className={`mx-auto w-full ${max} flex-1 px-4 py-8 sm:px-6 lg:px-8`}>
         {children}
       </main>
       <footer className={`mx-auto ${max} px-4 pb-8 text-center sm:px-6 lg:px-8`}>

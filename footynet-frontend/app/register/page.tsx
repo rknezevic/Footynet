@@ -153,7 +153,7 @@ export default function RegisterPage() {
             {roleCard(RoleType.Club, Shield, t('club'), t('clubDescription'))}
           </div>
           {role !== null && (
-            <form onSubmit={handleStep1Submit} className="space-y-4 animate-fade-in-up">
+            <form onSubmit={handleStep1Submit} className="space-y-4">
               <FormInput label={t('email')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
               <PasswordFields
                 password={password}

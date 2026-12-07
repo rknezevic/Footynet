@@ -9,6 +9,10 @@ const nextConfig = {
   // script policy would need per-request nonces.
   async headers() {
     return [{
+      // logo files in /public have no hash in their name: cache for a week, refresh in the background
+      source: '/brand/:path*',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+    }, {
       source: '/:path*',
       headers: [
         { key: 'X-Content-Type-Options', value: 'nosniff' },
