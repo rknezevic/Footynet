@@ -238,6 +238,8 @@ export interface AdminDashboardDto {
   jobAdCount: number;
   pendingClubCount: number;
   openReportCount: number;
+  applicationCount: number;
+  acceptedApplicationCount: number;
 }
 
 // Same numbers as the backend's ReportReason / ReportStatus

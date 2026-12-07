@@ -320,7 +320,11 @@
     "loadFailed": "Failed to load dashboard.",
     "approveFailed": "Failed to approve club.",
     "rejectFailed": "Failed to reject club.",
-    "openReports": "Open reports"
+    "openReports": "Open reports",
+    "applications": "Applications to job ads",
+    "applicationsHint": "Not counting applications players withdrew",
+    "matches": "Successful matches",
+    "matchesHint": "{rate}% of applications accepted"
   },
   "adminClubs": {
     "title": "Pending Clubs",

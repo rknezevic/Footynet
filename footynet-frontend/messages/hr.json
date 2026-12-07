@@ -320,7 +320,11 @@
     "loadFailed": "Učitavanje nadzorne ploče nije uspjelo.",
     "approveFailed": "Odobravanje kluba nije uspjelo.",
     "rejectFailed": "Odbijanje kluba nije uspjelo.",
-    "openReports": "Otvorene prijave"
+    "openReports": "Otvorene prijave",
+    "applications": "Prijave na oglase",
+    "applicationsHint": "Bez prijava koje su igrači povukli",
+    "matches": "Uspješni matchevi",
+    "matchesHint": "{rate} % prijava prihvaćeno"
   },
   "adminClubs": {
     "title": "Klubovi na čekanju",

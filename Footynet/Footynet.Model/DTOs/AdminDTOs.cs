@@ -7,6 +7,10 @@ public class AdminDashboardDto
     public int JobAdCount { get; set; }
     public int PendingClubCount { get; set; }
     public int OpenReportCount { get; set; }
+    // Applications to job ads, not counting ones the player withdrew
+    public int ApplicationCount { get; set; }
+    // Applications a club accepted: a player and a club that found each other
+    public int AcceptedApplicationCount { get; set; }
 }
 
 public class PendingClubDto

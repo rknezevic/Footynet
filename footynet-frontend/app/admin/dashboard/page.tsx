@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Building2, Clock, Flag, Megaphone, UserRound, CheckCircle2 } from 'lucide-react';
+import { Building2, Clock, Flag, Megaphone, UserRound, CheckCircle2, FileText, Handshake } from 'lucide-react';
 import { adminService } from '@/lib/admin';
 import { AdminDashboardDto, PendingClubDto, PaginatedResult } from '@/types';
 import PageShell from '@/components/PageShell';
@@ -65,6 +65,15 @@ export default function AdminDashboard() {
     { label: t('openReports'), value: stats.openReportCount, icon: Flag, tone: 'bg-red-50 text-red-600' },
   ];
 
+  // Share of applications that ended with the club accepting the player
+  const matchRate = stats.applicationCount > 0
+    ? Math.round((stats.acceptedApplicationCount / stats.applicationCount) * 100)
+    : 0;
+  const applicationCards = [
+    { label: t('applications'), value: stats.applicationCount, hint: t('applicationsHint'), icon: FileText, tone: 'bg-indigo-50 text-indigo-600' },
+    { label: t('matches'), value: stats.acceptedApplicationCount, hint: t('matchesHint', { rate: matchRate }), icon: Handshake, tone: 'bg-pitch-50 text-pitch-600' },
+  ];
+
   return (
     <PageShell>
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
@@ -78,6 +87,19 @@ export default function AdminDashboard() {
             <div>
               <p className="text-sm text-ink-500">{stat.label}</p>
               <p className="font-display text-3xl font-bold text-ink-900">{stat.value}</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {applicationCards.map(stat => (
+          <Card key={stat.label} hover className="flex items-center gap-4">
+            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${stat.tone}`}><stat.icon className="h-6 w-6" /></div>
+            <div className="min-w-0">
+              <p className="text-sm text-ink-500">{stat.label}</p>
+              <p className="font-display text-3xl font-bold text-ink-900">{stat.value}</p>
+              <p className="text-xs text-ink-400">{stat.hint}</p>
             </div>
           </Card>
         ))}
