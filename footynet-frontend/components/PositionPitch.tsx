@@ -83,16 +83,19 @@ function boardSvg(selected: PositionType[], showLetters: boolean, horizontal: bo
   const viewBox = horizontal ? `-2 -2 ${H + 4} ${W + 4}` : `-2 -2 ${W + 4} ${H + 4}`;
 
   const stripes = Array.from({ length: 7 }, (_, i) => `<rect x="0" y="${i * 15}" width="${W}" height="7.5" fill="${STRIPE}"/>`).join('');
-  const markings =
-    `<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".6">` +
-    `<rect x="0" y="0" width="${W}" height="${H}"/>` +
-    `<line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}"/>` +
-    `<circle cx="${W / 2}" cy="${H / 2}" r="9.15"/>` +
-    `<rect x="13.85" y="0" width="40.3" height="16.5"/><rect x="24.85" y="0" width="18.3" height="5.5"/>` +
-    `<rect x="13.85" y="${H - 16.5}" width="40.3" height="16.5"/><rect x="24.85" y="${H - 5.5}" width="18.3" height="5.5"/>` +
-    `<path d="M ${W / 2 - 7.3} 16.5 A 9.15 9.15 0 0 0 ${W / 2 + 7.3} 16.5"/>` +
-    `<path d="M ${W / 2 - 7.3} ${H - 16.5} A 9.15 9.15 0 0 1 ${W / 2 + 7.3} ${H - 16.5}"/>` +
-    `</g><g fill="#fff" fill-opacity=".55"><circle cx="${W / 2}" cy="${H / 2}" r=".7"/><circle cx="${W / 2}" cy="11" r=".6"/><circle cx="${W / 2}" cy="${H - 11}" r=".6"/></g>`;
+  // An array joined at run time rather than templates added with "+": the production minifier folds the
+  // constant numbers into such a sum and dropped the text after them ('height="105<line'), which broke the image
+  const markings = [
+    `<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".6">`,
+    `<rect x="0" y="0" width="${W}" height="${H}"/>`,
+    `<line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}"/>`,
+    `<circle cx="${W / 2}" cy="${H / 2}" r="9.15"/>`,
+    `<rect x="13.85" y="0" width="40.3" height="16.5"/><rect x="24.85" y="0" width="18.3" height="5.5"/>`,
+    `<rect x="13.85" y="${H - 16.5}" width="40.3" height="16.5"/><rect x="24.85" y="${H - 5.5}" width="18.3" height="5.5"/>`,
+    `<path d="M ${W / 2 - 7.3} 16.5 A 9.15 9.15 0 0 0 ${W / 2 + 7.3} 16.5"/>`,
+    `<path d="M ${W / 2 - 7.3} ${H - 16.5} A 9.15 9.15 0 0 1 ${W / 2 + 7.3} ${H - 16.5}"/>`,
+    `</g><g fill="#fff" fill-opacity=".55"><circle cx="${W / 2}" cy="${H / 2}" r=".7"/><circle cx="${W / 2}" cy="11" r=".6"/><circle cx="${W / 2}" cy="${H - 11}" r=".6"/></g>`,
+  ].join('');
 
   const players = SPOTS.map(({ position, x, y }) => {
     const active = selected.includes(position);

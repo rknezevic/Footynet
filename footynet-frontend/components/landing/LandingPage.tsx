@@ -11,6 +11,7 @@ import {
 import Logo from '@/components/Logo';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ContactLine from '@/components/ContactLine';
+import { OPERATOR } from '@/components/legal/content';
 import PositionPitch from '@/components/PositionPitch';
 import Avatar from '@/components/Avatar';
 import AvailabilityBadge from '@/components/AvailabilityBadge';
@@ -666,7 +667,6 @@ function RoleSplit() {
 
 function Faq() {
   const tFaq = useTranslations('landing.faq');
-  const tc = useTranslations('landing.common');
   const [open, setOpen] = useState<number | null>(0);
   const items = [
     { q: tFaq('q1'), a: tFaq('a1'), icon: UserRound },
@@ -729,7 +729,8 @@ function Faq() {
           <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-ink-600">{tFaq('still')}</span>
           <span className="h-px w-12 bg-ink-300" />
         </div>
-        <Link href="/register" className={`${btnPrimary} mt-4 rounded-full px-7`}>{tc('register')}<ArrowRight className="h-4 w-4" /></Link>
+        {/* The page already asks to register often enough; here the answer to "more questions?" is the contact address */}
+        <a href={`mailto:${OPERATOR.email}`} className={`mt-4 inline-flex min-h-11 items-center text-lg font-medium text-pitch-800 underline decoration-pitch-800/30 underline-offset-4 transition-colors hover:text-pitch-700 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-pitch-300 focus-visible:ring-offset-2`}>{OPERATOR.email}</a>
       </div>
     </section>
   );

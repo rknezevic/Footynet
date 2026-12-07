@@ -12,7 +12,8 @@ import { AvailabilityStatus } from '@/types';
 
 // Example clubs and players (proper names, the same in both languages)
 export const EXAMPLE = {
-  clubs: ['NK Example', 'HNK Primjer', 'NK Uzor'],
+  // One real club name reads better than invented ones; every example club uses it
+  clubs: ['NK Šokadija Babina Greda', 'NK Šokadija Babina Greda', 'NK Šokadija Babina Greda'],
   players: ['Luka M.', 'Ivan K.', 'Marko P.'],
   winger: 'Ivana K.',
 };
